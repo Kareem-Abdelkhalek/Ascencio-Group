@@ -4,6 +4,7 @@ import Services from "./sections/Services/Services";
 import Stats from "./sections/Stats/Stats";
 import Why from "./sections/Why/Why";
 import Testimonials from "./sections/Testimonials/Testimonials";
+import Process from "./sections/Process/Process";
 import "./Home.css";
 
 const Home = () => {
@@ -14,6 +15,7 @@ const Home = () => {
       <Stats />
       <Why />
       <Testimonials />
+      <Process />
     </div>
   );
 };
