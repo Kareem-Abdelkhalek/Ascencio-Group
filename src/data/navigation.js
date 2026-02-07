@@ -1,5 +1,5 @@
 export const navigationData = {
-  logo: "NEXAMED",
+  logo: "ASCENCIO",
   links: [
     { text: "Home", path: "/" },
     { text: "Services", path: "#services" },
