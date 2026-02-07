@@ -1,0 +1,130 @@
+.impact {
+  background: #0a0a0a;
+  padding: 180px 80px;
+  position: relative;
+}
+
+.impact__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  align-items: center;
+}
+
+.impact__right {
+  order: 1;
+}
+
+.impact__left {
+  order: 2;
+  padding-left: 40px;
+}
+
+.impact__icon {
+  font-size: 48px;
+  margin-bottom: 32px;
+}
+
+.impact__headline {
+  font-size: 48px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin: 0 0 28px 0;
+}
+
+.impact__description {
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 56px 0;
+}
+
+.impact__achievements {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.impact-achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.impact-achievement__check {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: #4ade80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.impact-achievement__text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.impact__image {
+  width: 100%;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.impact__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1200px) {
+  .impact {
+    padding: 120px 40px;
+  }
+
+  .impact__container {
+    grid-template-columns: 1fr;
+    gap: 80px;
+  }
+
+  .impact__right {
+    order: 1;
+  }
+
+  .impact__left {
+    order: 2;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .impact {
+    padding: 80px 24px;
+  }
+
+  .impact__headline {
+    font-size: 36px;
+  }
+
+  .impact__image {
+    height: 400px;
+  }
+}
