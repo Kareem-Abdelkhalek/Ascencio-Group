@@ -1,0 +1,146 @@
+.cta-form {
+  background: #0a0a0a;
+  padding: 180px 80px;
+  position: relative;
+}
+
+.cta-form__container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-form__headline {
+  font-size: 48px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin: 0 0 64px 0;
+}
+
+.cta-form__form {
+  text-align: left;
+}
+
+.cta-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.cta-form__field--half {
+  grid-column: span 1;
+}
+
+.cta-form__field--full {
+  grid-column: span 2;
+}
+
+.cta-form__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+.cta-form__input,
+.cta-form__textarea {
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.cta-form__input::placeholder,
+.cta-form__textarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.cta-form__input:focus,
+.cta-form__textarea:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cta-form__textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.cta-form__recaptcha {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.recaptcha-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.recaptcha-placeholder input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.recaptcha-placeholder label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cta-form__submit {
+  width: 100%;
+  padding: 18px 32px;
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-form__submit:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 768px) {
+  .cta-form {
+    padding: 80px 24px;
+  }
+
+  .cta-form__headline {
+    font-size: 32px;
+    margin-bottom: 48px;
+  }
+
+  .cta-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-form__field--half {
+    grid-column: span 1;
+  }
+
+  .cta-form__field--full {
+    grid-column: span 1;
+  }
+}
