@@ -15,5 +15,5 @@ export const heroData = {
       link: "#services",
     },
   ],
-  backgroundImage: "/assets/images/hero/staircase.png",
+  backgroundImage: require("../assets/images/hero/staircase.png"),
 };
