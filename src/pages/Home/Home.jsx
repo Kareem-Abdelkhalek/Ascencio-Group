@@ -14,8 +14,8 @@ const Home = () => {
   return (
     <div className="home">
       <Hero />
-      <Services />
       <Stats />
+      <Services />
       <Why />
       <Testimonials />
       <Process />
