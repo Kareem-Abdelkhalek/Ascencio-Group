@@ -7,7 +7,7 @@ export const statsData = {
     text: "See Solutions",
     link: "#solutions",
   },
-  image: "/assets/images/stats/diagram.png",
+  image: "./assets/images/stats/hmm.png",
   stats: [
     {
       number: 427,
