@@ -17,6 +17,7 @@ const Hero = () => {
   const headlineRef = useRef(null);
   const subheadlineRef = useRef(null);
   const buttonsRef = useRef(null);
+  const backgroundRef = useRef(null);
 
   // Stagger Children Animation
   useEffect(() => {
@@ -61,9 +62,28 @@ const Hero = () => {
     return () => ctx.revert();
   }, []);
 
+  // Background Fade Out on Scroll - FASTER
+  useEffect(() => {
+    if (!backgroundRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to(backgroundRef.current, {
+        opacity: 0,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "50% top", // Changed from "bottom top" - fades out at 50% instead of 100%
+          scrub: 0.5, // Changed from 1 - more responsive scrubbing
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section className="hero" ref={sectionRef}>
-      <div className="hero__background">
+      <div className="hero__background" ref={backgroundRef}>
         <img src={heroData.backgroundImage} alt="Hero Background" />
       </div>
 

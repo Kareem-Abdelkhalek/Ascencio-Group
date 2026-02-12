@@ -6,7 +6,7 @@
   justify-content: center;
   overflow: hidden;
   background: #0a0a0a;
-  padding: 180px 80px; /* Consistent with other sections */
+  padding: 180px 80px;
 }
 
 .hero__background {
@@ -27,24 +27,42 @@
   height: 100%;
   background: linear-gradient(
     180deg,
-    rgba(10, 10, 10, 0.4) 0%,
-    rgba(10, 10, 10, 0.85) 100%
+    rgba(10, 10, 10, 0.2) 0%,
+    /* Less dark at top */ rgba(10, 10, 10, 0.6) 100% /* Less dark at bottom */
   );
   z-index: 2;
+}
+
+/* New: Bottom fade overlay */
+.hero__background::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px; /* Adjust fade height */
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0) 0%,
+    /* Transparent at top */ rgba(10, 10, 10, 1) 100%
+      /* Solid black at bottom */
+  );
+  z-index: 3;
+  pointer-events: none;
 }
 
 .hero__background img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.25;
+  opacity: 0.45;
 }
 
 /* New container for consistent max-width */
 .hero__container {
   position: relative;
-  z-index: 3;
-  max-width: 1400px; /* Same as Stats and other sections */
+  z-index: 4; /* Above the fade */
+  max-width: 1400px;
   margin: 0 auto;
   width: 100%;
 }
@@ -102,18 +120,22 @@
 /* Responsive adjustments */
 @media (max-width: 1200px) {
   .hero {
-    padding: 120px 40px; /* Consistent with Stats responsive */
+    padding: 120px 40px;
   }
 
   .hero__headline {
     font-size: 64px;
     letter-spacing: -2px;
   }
+
+  .hero__background::after {
+    height: 150px; /* Smaller fade on tablets */
+  }
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding: 80px 24px; /* Consistent with Stats mobile */
+    padding: 80px 24px;
   }
 
   .hero__headline {
@@ -129,5 +151,9 @@
     flex-direction: column;
     width: 100%;
     max-width: 320px;
+  }
+
+  .hero__background::after {
+    height: 120px; /* Smaller fade on mobile */
   }
 }
