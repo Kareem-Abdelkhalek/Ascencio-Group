@@ -1,33 +1,96 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "../../../../components/ui/Button/Button";
 import LogoTicker from "../../../../components/ui/LogoTicker/LogoTicker";
 import { heroData } from "../../../../data/hero";
-
+import { useScrollAnimation } from "../../../../hooks/useScrollAnimation";
 import "./Hero.css";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const Hero = () => {
+  const sectionRef = useScrollAnimation();
+
+  // Refs for stagger animation
+  const badgeRef = useRef(null);
+  const headlineRef = useRef(null);
+  const subheadlineRef = useRef(null);
+  const buttonsRef = useRef(null);
+
+  // Stagger Children Animation
+  useEffect(() => {
+    const childrenRefs = [
+      badgeRef.current,
+      headlineRef.current,
+      subheadlineRef.current,
+      buttonsRef.current,
+    ].filter(Boolean);
+
+    if (childrenRefs.length === 0) return;
+
+    const ctx = gsap.context(() => {
+      gsap.set(childrenRefs, {
+        opacity: 0,
+        y: 40,
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: badgeRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none",
+          once: true,
+        },
+      });
+
+      childrenRefs.forEach((ref, index) => {
+        tl.to(
+          ref,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power2.out",
+          },
+          index === 0 ? 0 : "-=0.4",
+        );
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="hero">
+    <section className="hero" ref={sectionRef}>
       <div className="hero__background">
         <img src={heroData.backgroundImage} alt="Hero Background" />
       </div>
 
-      <div className="hero__content">
-        <div className="hero__badge">{heroData.badge}</div>
+      <div className="hero__container">
+        <div className="hero__content">
+          <div className="hero__badge" ref={badgeRef}>
+            {heroData.badge}
+          </div>
 
-        <h1 className="hero__headline">{heroData.headline}</h1>
+          <h1 className="hero__headline" ref={headlineRef}>
+            {heroData.headline}
+          </h1>
 
-        <p className="hero__subheadline">{heroData.subheadline}</p>
+          <p className="hero__subheadline" ref={subheadlineRef}>
+            {heroData.subheadline}
+          </p>
 
-        <div className="hero__buttons">
-          {heroData.buttons.map((button, index) => (
-            <Button
-              key={index}
-              text={button.text}
-              variant={button.variant}
-              link={button.link}
-            />
-          ))}
+          <div className="hero__buttons" ref={buttonsRef}>
+            {heroData.buttons.map((button, index) => (
+              <Button
+                key={index}
+                text={button.text}
+                variant={button.variant}
+                link={button.link}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
