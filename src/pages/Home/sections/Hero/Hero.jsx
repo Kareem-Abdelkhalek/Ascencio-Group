@@ -2,7 +2,7 @@ import React from "react";
 import Button from "../../../../components/ui/Button/Button";
 import LogoTicker from "../../../../components/ui/LogoTicker/LogoTicker";
 import { heroData } from "../../../../data/hero";
-import { logosData } from "../../../../data/logos";
+
 import "./Hero.css";
 
 const Hero = () => {
@@ -29,8 +29,6 @@ const Hero = () => {
             />
           ))}
         </div>
-
-        <LogoTicker logos={logosData} />
       </div>
     </section>
   );
