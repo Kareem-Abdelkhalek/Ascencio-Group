@@ -66,6 +66,7 @@ const Stats = () => {
           <div className="stats__badge">{statsData.badge}</div>
           <h2 className="stats__headline">{statsData.headline}</h2>
           <p className="stats__description">{statsData.description}</p>
+          <p className="stats__description">{statsData.description2}</p>
 
           <div className="stats__grid">
             {statsData.stats.map((stat, index) => (
@@ -79,11 +80,13 @@ const Stats = () => {
             ))}
           </div>
 
-          <Button
-            text={statsData.ctaButton.text}
-            variant="primary"
-            link={statsData.ctaButton.link}
-          />
+          <div className="stats__button-wrapper">
+            <Button
+              text={statsData.ctaButton.text}
+              variant="primary"
+              link={statsData.ctaButton.link}
+            />
+          </div>
         </div>
       </div>
     </section>
