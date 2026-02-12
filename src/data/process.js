@@ -12,9 +12,9 @@ export const processData = {
     },
     {
       icon: "🤝",
-      title: "Automated Lead Nurturing",
+      title: "Follow Up's & Lead Nurturing",
       description:
-        "Stop losing opportunities to missed calls or slow replies. Our system automatically texts, emails, and follows up with every lead — so your calendar stays full without extra work from your team.",
+        "Stop losing opportunities to missed calls or slow replies. Our dedicated team texts, emails, and follows up with every lead — so your calendar stays full without extra work from your team.",
     },
   ],
   image: "/assets/images/process/diagram.png",

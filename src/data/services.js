@@ -2,7 +2,7 @@ export const servicesData = {
   badge: "SERVICES",
   headline: "Marketing That Keeps Your Calendar Full",
   description:
-    "Designed for med spas that expect more, our marketing systems bring predictability to your growth. With tailored campaigns and automated patient follow-ups, you'll spend less time chasing leads and more time serving new clients.",
+    "Designed for Aesthetic Clinics that expect more, our marketing systems bring predictability to your growth. With tailored campaigns and automated patient follow-ups, you'll spend less time chasing leads and more time serving new clients.",
   callout: "Want to stop guessing with your marketing?",
   ctaButton: {
     text: "Let's talk strategy",
@@ -17,22 +17,23 @@ export const servicesData = {
     },
     {
       icon: "🔍",
-      title: "SEO",
+      title: "Social Media & Calendar Management",
       description:
-        "We help patients find you before they find your competitors.",
+        "From engaging your community to filling your schedule, we handle your entire online presence and appointment flow.",
       link: "#seo",
-    },
-    {
-      icon: "📧",
-      title: "Email Marketing",
-      description: "Nurture, rebook, and upsell with automated emails.",
-      link: "#email",
     },
     {
       icon: "⚙️",
       title: "Automations",
       description:
         "From first click to booked consult, everything runs in sync.",
+      link: "#automations",
+    },
+    {
+      icon: "⚙️",
+      title: "Website Designing & Optamization",
+      description:
+        "Your clinic's digital storefront should be as stunning as your results. We design bespoke, mobile-optimized sites that build instant patient trust.",
       link: "#automations",
     },
   ],

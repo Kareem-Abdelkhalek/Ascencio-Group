@@ -2,7 +2,7 @@ export const statsData = {
   badge: "OUR DIFFERENCE",
   headline: "More Bookings. Less Burnout.",
   description:
-    "You shouldn't have to choose between growing your practice and keeping your sanity. NexaMed automates the heavy lifting — so you get more bookings, better retention, and predictable revenue every month.",
+    "You shouldn't have to choose between growing your practice and keeping your sanity. Ascencio Group do the heavy lifting — so you get more bookings, better retention, and predictable revenue every month.",
   ctaButton: {
     text: "See Solutions",
     link: "#solutions",
@@ -10,9 +10,9 @@ export const statsData = {
   image: "./assets/images/stats/hmm.png",
   stats: [
     {
-      number: 427,
+      number: 1400,
       suffix: "+",
-      label: "CLIENTS TRANSFORMED",
+      label: "Confirmed Bookings",
     },
     {
       number: 4,
@@ -20,7 +20,7 @@ export const statsData = {
       label: "YEARS EXPERIENCE",
     },
     {
-      number: 83,
+      number: 85,
       suffix: "%",
       label: "SUCCESS RATE",
     },

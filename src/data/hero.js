@@ -2,7 +2,7 @@ export const heroData = {
   badge: "NEXAMED MARKETING",
   headline: "Fill Your Calendar With High-Ticket Patients.",
   subheadline:
-    "Strategic marketing for med spas ready to scale beyond word-of-mouth.",
+    "Strategic marketing for Aesthetic Clinics ready to scale beyond word-of-mouth.",
   buttons: [
     {
       text: "Show Me How It Works",
