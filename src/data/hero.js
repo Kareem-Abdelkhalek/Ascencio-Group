@@ -1,5 +1,5 @@
 export const heroData = {
-  badge: "NEXAMED MARKETING",
+  badge: "ASCENCIO GROUP",
   headline: "Fill Your Calendar With High-Ticket Patients.",
   subheadline:
     "Strategic marketing agency for Aesthetic Clinics ready to scale beyond word-of-mouth.",
