@@ -1,7 +1,7 @@
 export const footerData = {
-  logo: "NEXAMED",
+  logo: "ASCENCIO GROUP",
   tagline:
-    "Strategic marketing for med spas ready to scale beyond word-of-mouth.",
+    "Strategic marketing for Aesthetic Clinics ready to scale beyond word-of-mouth.",
   sections: [
     {
       title: "Quick Links",
@@ -35,7 +35,7 @@ export const footerData = {
     { name: "LinkedIn", url: "#", icon: "💼" },
     { name: "Facebook", url: "#", icon: "📘" },
   ],
-  copyright: "© 2024 NexaMed Marketing. All rights reserved.",
+  copyright: "© 2025 Aesthetic Clinics. All rights reserved.",
   legal: [
     { text: "Privacy Policy", path: "#privacy" },
     { text: "Terms of Service", path: "#terms" },

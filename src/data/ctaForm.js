@@ -1,5 +1,5 @@
 export const ctaFormData = {
-  headline: "Let's Build the System Your Clinic Deserves",
+  headline: "Secure Your Diary with Qualified Patients.",
   fields: [
     {
       name: "firstName",
