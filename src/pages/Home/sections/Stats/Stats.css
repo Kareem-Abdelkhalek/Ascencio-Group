@@ -107,7 +107,7 @@
 }
 
 .stat-circle:hover .stat-circle__number {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: rgb(255, 255, 255);
   background: rgba(255, 255, 255, 0.04);
   transform: scale(1.05);
 }
