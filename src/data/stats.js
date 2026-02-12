@@ -1,5 +1,5 @@
 export const statsData = {
-  badge: "OUR DIFFERENCE",
+  badge: "HOW IT WORKS",
   headline: "More Bookings. Less Burnout.",
   description:
     "You shouldn't have to choose between growing your practice and keeping your sanity. Ascencio Group do the heavy lifting — so you get more bookings, better retention, and predictable revenue every month.",
