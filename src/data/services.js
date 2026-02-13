@@ -15,28 +15,28 @@ export const servicesData = {
       icon: <Users size={32} strokeWidth={1.5} />,
       title: "Lead Generation",
       description: "We attract high-quality patients ready to purchase.",
-      link: "#lead-generation",
+      link: "/services#lead-generation", // Updated
     },
     {
       icon: <Calendar size={32} strokeWidth={1.5} />,
       title: "Social Media & Calendar Management",
       description:
         "From engaging your community to filling your schedule, we handle your entire online presence and appointment flow.",
-      link: "#seo",
+      link: "/services#social-media", // Updated
     },
     {
       icon: <Workflow size={32} strokeWidth={1.5} />,
       title: "Automations",
       description:
         "From first click to booked consult, everything runs in sync.",
-      link: "#automations",
+      link: "/services#automations", // Updated
     },
     {
       icon: <Globe size={32} strokeWidth={1.5} />,
       title: "Website Designing & Optimization",
       description:
         "Your clinic's digital storefront should be as stunning as your results. We design bespoke, mobile-optimized sites that build instant patient trust.",
-      link: "#website",
+      link: "/services#website", // Updated
     },
   ],
 };

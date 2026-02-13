@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "../../../../components/ui/Button/Button";
@@ -87,7 +88,7 @@ const Services = () => {
   }, []);
 
   return (
-    <section className="services" ref={sectionRef}>
+    <section className="services" id="services" ref={sectionRef}>
       <div className="services__container">
         <div className="services__left">
           <div className="services__badge" ref={badgeRef}>
@@ -113,14 +114,14 @@ const Services = () => {
         <div className="services__right">
           <div className="services__grid" ref={gridRef}>
             {servicesData.services.map((service, index) => (
-              <a href={service.link} key={index} className="service-card">
+              <Link to={service.link} key={index} className="service-card">
                 <div className="service-card__icon">{service.icon}</div>
                 <h3 className="service-card__title">{service.title}</h3>
                 <p className="service-card__description">
                   {service.description}
                 </p>
                 <span className="service-card__arrow">Learn More →</span>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
