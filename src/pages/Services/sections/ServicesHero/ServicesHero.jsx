@@ -66,10 +66,11 @@ const ServicesHero = () => {
           <span className="services-hero__highlight">Grow Your Clinic</span>
         </h1>
         <p className="services-hero__description" ref={descriptionRef}>
-          From lead generation to automated patient journeys, we've built a
-          complete marketing ecosystem designed exclusively for aesthetic
-          clinics. No guesswork. No wasted ad spend. Just predictable, scalable
-          growth.
+          From lead generation to automated patient journeys, We don’t outsource
+          calls to generic sales reps. We qualify properly. We set expectations.
+          We protect your calendar. Our system is designed exclusively for
+          aesthetic clinics. No guesswork. No wasted ad spend. Just predictable,
+          scalable growth.
         </p>
         <div className="services-hero__cta" ref={ctaRef}>
           <Button

@@ -7,7 +7,7 @@ export const servicesDetailedData = [
     title: "Lead Generation",
     tagline: "High-Quality Patients, Ready to Book",
     description:
-      "We don't just drive traffic—we attract patients who are ready to invest in their aesthetic goals. Through precision-targeted ads and conversion-optimized funnels, we fill your pipeline with qualified leads.",
+      "We don't just drive traffic—we attract patients who are ready to invest in their aesthetic goals. Through precision-targeted ads and conversions with our medically trained team, we fill your pipeline with qualified leads.",
     features: [
       "Meta & Google Ads campaigns tailored to aesthetic services",
       "Advanced audience targeting (location, demographics, interests)",
@@ -27,7 +27,6 @@ export const servicesDetailedData = [
     description:
       "Building a loyal community takes consistency. We manage your entire social presence—from content creation to engagement—while keeping your calendar booked with qualified appointments.",
     features: [
-      "Daily content planning and posting (Instagram, Facebook, TikTok)",
       "Community management and DM responses",
       "Before/after showcases and patient testimonials",
       "Automated appointment scheduling and reminders",
