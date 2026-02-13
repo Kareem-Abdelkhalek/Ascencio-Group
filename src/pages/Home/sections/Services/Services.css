@@ -18,6 +18,17 @@
   top: 120px;
 }
 
+.service-card__icon {
+  font-size: 32px;
+  margin-bottom: 24px;
+  color: #60a5fa; /* Soft blue */
+  transition: all 0.4s ease;
+}
+
+.service-card:hover .service-card__icon {
+  color: #3b82f6; /* Brighter blue on hover */
+  transform: scale(1.1);
+}
 .services__badge {
   display: inline-block;
   padding: 6px 16px;

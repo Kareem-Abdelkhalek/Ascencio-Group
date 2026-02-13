@@ -9,63 +9,79 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Services = () => {
   const sectionRef = useRef(null);
+  const badgeRef = useRef(null);
+  const headlineRef = useRef(null);
+  const descriptionRef = useRef(null);
+  const calloutRef = useRef(null);
+  const gridRef = useRef(null);
 
+  // Section Fade In
   useEffect(() => {
+    if (!sectionRef.current) return;
+
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
+      gsap.set(sectionRef.current, {
+        opacity: 0,
+        y: 80,
+      });
+
+      gsap.to(sectionRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 1.8,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%",
+          start: "top 70%",
+          toggleActions: "play none none none",
+          once: true,
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
+
+  // Stagger Children Animation
+  useEffect(() => {
+    const childrenRefs = [
+      badgeRef.current,
+      headlineRef.current,
+      descriptionRef.current,
+      calloutRef.current,
+      gridRef.current,
+    ].filter(Boolean);
+
+    if (childrenRefs.length === 0) return;
+
+    const ctx = gsap.context(() => {
+      gsap.set(childrenRefs, {
+        opacity: 0,
+        y: 40,
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: badgeRef.current,
+          start: "top 75%",
+          toggleActions: "play none none none",
           once: true,
         },
       });
 
-      // 1. Instant Reset (Prevents flashing)
-      gsap.set(
-        [".animate-left", ".services__image-container", ".service-card"],
-        {
-          opacity: 0,
-          y: 20,
-        },
-      );
-
-      // 2. The Animation Sequence
-      // "sync" label ensures Left and Right sections start at the exact same moment
-      tl.to(
-        ".animate-left",
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: "power3.out",
-        },
-        "sync",
-      )
-
-        .to(
-          ".services__image-container",
+      childrenRefs.forEach((ref, index) => {
+        tl.to(
+          ref,
           {
             opacity: 1,
             y: 0,
             duration: 0.6,
-            ease: "power3.out",
-          },
-          "sync",
-        )
-
-        .to(
-          ".service-card",
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.4,
-            stagger: 0.06,
             ease: "power2.out",
           },
-          "sync+=0.2",
-        ); // Starts 0.2s after the sync trigger for a tight flow
-    }, sectionRef);
+          index === 0 ? 0 : "-=0.4",
+        );
+      });
+    });
 
     return () => ctx.revert();
   }, []);
@@ -73,19 +89,18 @@ const Services = () => {
   return (
     <section className="services" ref={sectionRef}>
       <div className="services__container">
-        {/* LEFT SIDE CONTENT */}
         <div className="services__left">
-          <div className="services__badge animate-left">
+          <div className="services__badge" ref={badgeRef}>
             {servicesData.badge}
           </div>
-          <h2 className="services__headline animate-left">
+          <h2 className="services__headline" ref={headlineRef}>
             {servicesData.headline}
           </h2>
-          <p className="services__description animate-left">
+          <p className="services__description" ref={descriptionRef}>
             {servicesData.description}
           </p>
 
-          <div className="services__callout animate-left">
+          <div className="services__callout" ref={calloutRef}>
             <p className="services__callout-text">{servicesData.callout}</p>
             <Button
               text={servicesData.ctaButton.text}
@@ -95,21 +110,8 @@ const Services = () => {
           </div>
         </div>
 
-        {/* RIGHT SIDE CONTENT */}
         <div className="services__right">
-          {/* Main Image Container */}
-          {servicesData.mainImage && (
-            <div className="services__image-container">
-              <img
-                src={servicesData.mainImage}
-                alt="Service Illustration"
-                className="services__main-img"
-              />
-            </div>
-          )}
-
-          {/* Grid of Service Cards */}
-          <div className="services__grid">
+          <div className="services__grid" ref={gridRef}>
             {servicesData.services.map((service, index) => (
               <a href={service.link} key={index} className="service-card">
                 <div className="service-card__icon">{service.icon}</div>
