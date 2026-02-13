@@ -90,6 +90,10 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+
+  display: flex;
+  flex-direction: column; /* Stack items vertically */
+  min-height: 320px; /* All cards same height */
 }
 
 .service-card::before {
@@ -136,6 +140,7 @@
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.5);
   margin: 0 0 24px 0;
+  flex: 1;
 }
 
 .service-card__arrow {
@@ -143,6 +148,7 @@
   color: rgba(255, 255, 255, 0.4);
   font-weight: 500;
   transition: all 0.3s ease;
+  margin-top: auto; /* Stays at bottom */
 }
 
 .service-card:hover .service-card__arrow {
