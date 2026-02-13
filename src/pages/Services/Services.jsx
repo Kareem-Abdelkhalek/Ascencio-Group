@@ -1,7 +1,7 @@
 import React from "react";
 import ServicesHero from "./sections/ServicesHero/ServicesHero";
 import ServicesDetailed from "./sections/ServicesDetailed/ServicesDetailed";
-// import ServicesCTA from "./sections/ServicesCTA/ServicesCTA";
+import ServicesCTA from "./sections/ServicesCTA/ServicesCTA";
 import "./Services.css";
 
 const Services = () => {
@@ -9,7 +9,7 @@ const Services = () => {
     <div className="services-page">
       <ServicesHero />
       <ServicesDetailed />
-      {/* <ServicesCTA /> */}
+      <ServicesCTA />
     </div>
   );
 };

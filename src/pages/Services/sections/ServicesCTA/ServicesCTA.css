@@ -1,0 +1,348 @@
+.services-cta {
+  background: #0a0a0a;
+  padding: 160px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at 30% 50%,
+    rgba(96, 165, 250, 0.06) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.services-cta__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.services-cta__content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  padding: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-cta__content::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(96, 165, 250, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* LEFT SIDE */
+.services-cta__left {
+  position: relative;
+  z-index: 1;
+}
+
+.services-cta__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #ef4444;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  font-weight: 600;
+  background: rgba(239, 68, 68, 0.08);
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+  }
+}
+
+.services-cta__headline {
+  font-size: 52px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin: 0 0 16px 0;
+}
+
+.services-cta__subheadline {
+  font-size: 24px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 20px 0;
+  line-height: 1.3;
+}
+
+.services-cta__description {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 40px 0;
+}
+
+/* Stats Row */
+.services-cta__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+  padding: 32px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.services-cta__stat {
+  text-align: center;
+}
+
+.services-cta__stat-number {
+  font-size: 36px;
+  font-weight: 700;
+  color: #60a5fa;
+  margin-bottom: 4px;
+  letter-spacing: -1px;
+}
+
+.services-cta__stat-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Benefits */
+.services-cta__benefits {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.services-cta__benefit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.services-cta__benefit svg {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+/* CTA Action */
+.services-cta__action {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.services-cta__urgency {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+
+.services-cta__urgency svg {
+  color: #60a5fa;
+}
+
+/* RIGHT SIDE */
+.services-cta__right {
+  position: relative;
+}
+
+.services-cta__visual {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.services-cta__visual img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.services-cta__visual-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(96, 165, 250, 0.2) 0%,
+    rgba(59, 130, 246, 0.1) 100%
+  );
+}
+
+/* Floating Testimonial */
+.services-cta__testimonial {
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  right: 40px;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.services-cta__testimonial-quote {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.services-cta__testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.services-cta__testimonial-image {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(96, 165, 250, 0.3);
+}
+
+.services-cta__testimonial-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.services-cta__testimonial-clinic {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .services-cta {
+    padding: 120px 40px;
+  }
+
+  .services-cta__content {
+    padding: 60px;
+    gap: 60px;
+  }
+
+  .services-cta__headline {
+    font-size: 44px;
+  }
+
+  .services-cta__subheadline {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 968px) {
+  .services-cta {
+    padding: 100px 24px;
+  }
+
+  .services-cta__content {
+    grid-template-columns: 1fr;
+    padding: 48px 32px;
+    gap: 48px;
+  }
+
+  .services-cta__headline {
+    font-size: 36px;
+  }
+
+  .services-cta__subheadline {
+    font-size: 18px;
+  }
+
+  .services-cta__stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .services-cta__stat-number {
+    font-size: 28px;
+  }
+
+  .services-cta__stat-label {
+    font-size: 11px;
+  }
+
+  .services-cta__visual img {
+    height: 350px;
+  }
+
+  .services-cta__testimonial {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin-top: 24px;
+  }
+}
