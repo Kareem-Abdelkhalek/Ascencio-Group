@@ -119,7 +119,7 @@ const Services = () => {
                 <p className="service-card__description">
                   {service.description}
                 </p>
-                <span className="service-card__arrow">Get Started →</span>
+                <span className="service-card__arrow">Learn More →</span>
               </a>
             ))}
           </div>
