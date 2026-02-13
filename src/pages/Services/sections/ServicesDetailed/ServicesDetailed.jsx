@@ -12,21 +12,44 @@ const ServicesDetailed = () => {
   useEffect(() => {
     const cards = sectionRef.current.querySelectorAll(".service-detailed-card");
 
-    cards.forEach((card, index) => {
+    cards.forEach((card) => {
+      const content = card.querySelector(".service-detailed-card__content");
+      const imageWrapper = card.querySelector(".service-detailed-card__image");
+
       gsap.fromTo(
-        card,
+        content,
         {
           opacity: 0,
-          y: 60,
+          x: -60,
         },
         {
           opacity: 1,
-          y: 0,
+          x: 0,
           duration: 1,
           ease: "power3.out",
           scrollTrigger: {
             trigger: card,
-            start: "top 80%",
+            start: "top 75%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        imageWrapper,
+        {
+          opacity: 0,
+          x: 60,
+        },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 75%",
             toggleActions: "play none none none",
             once: true,
           },
@@ -43,12 +66,16 @@ const ServicesDetailed = () => {
             key={service.id}
             className={`service-detailed-card ${
               index % 2 === 0
-                ? "service-detailed-card--left"
-                : "service-detailed-card--right"
+                ? "service-detailed-card--normal"
+                : "service-detailed-card--reverse"
             }`}
           >
             <div className="service-detailed-card__content">
-              <div className="service-detailed-card__icon">{service.icon}</div>
+              <div className="service-detailed-card__icon-wrapper">
+                <div className="service-detailed-card__icon">
+                  {service.icon}
+                </div>
+              </div>
               <h2 className="service-detailed-card__title">{service.title}</h2>
               <p className="service-detailed-card__tagline">
                 {service.tagline}
@@ -71,6 +98,10 @@ const ServicesDetailed = () => {
               <div className="service-detailed-card__results">
                 <strong>Results:</strong> {service.results}
               </div>
+            </div>
+
+            <div className="service-detailed-card__image">
+              <img src={service.image} alt={service.title} />
             </div>
           </div>
         ))}

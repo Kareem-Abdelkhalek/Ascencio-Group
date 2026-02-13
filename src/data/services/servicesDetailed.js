@@ -16,6 +16,8 @@ export const servicesDetailedData = [
       "Consistent cost-per-lead optimization",
     ],
     results: "Our clients see 3-5x ROI within the first 90 days.",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80", // Marketing analytics dashboard
   },
   {
     id: "social-media",
@@ -32,6 +34,8 @@ export const servicesDetailedData = [
       "Calendar optimization to reduce no-shows",
     ],
     results: "Clinics gain 40% more engaged followers in 6 months.",
+    image:
+      "https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=800&q=80", // Social media on phone
   },
   {
     id: "automations",
@@ -48,6 +52,8 @@ export const servicesDetailedData = [
       "CRM integration (HubSpot, Go High Level, etc.)",
     ],
     results: "Clients recover 25% more abandoned bookings automatically.",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80", // Workflow automation
   },
   {
     id: "website",
@@ -64,5 +70,7 @@ export const servicesDetailedData = [
       "Ongoing performance optimization and A/B testing",
     ],
     results: "Websites convert at 8-12%, vs. industry average of 2-4%.",
+    image:
+      "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80", // Website design/laptop
   },
 ];
