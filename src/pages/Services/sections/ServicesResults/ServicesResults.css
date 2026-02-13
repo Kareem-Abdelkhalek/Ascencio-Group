@@ -1,0 +1,229 @@
+.services-results {
+  background: #0a0a0a;
+  padding: 140px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-results::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 1400px;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(96, 165, 250, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.services-results__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.services-results__header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 80px;
+}
+
+.services-results__badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #60a5fa;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  font-weight: 600;
+  background: rgba(96, 165, 250, 0.08);
+}
+
+.services-results__headline {
+  font-size: 52px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin: 0 0 20px 0;
+}
+
+.services-results__description {
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* Result Cards Grid */
+.services-results__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.services-results__card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-results__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(96, 165, 250, 0.03) 0%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.services-results__card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.services-results__card:hover::before {
+  opacity: 1;
+}
+
+.services-results__card-icon {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.services-results__card-metric {
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  letter-spacing: -1.5px;
+}
+
+.services-results__card-label {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.services-results__card-service {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Bottom Stats */
+.services-results__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding: 60px 80px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+}
+
+.services-results__stat {
+  text-align: center;
+  padding: 20px;
+}
+
+.services-results__stat-number {
+  font-size: 56px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  letter-spacing: -2px;
+}
+
+.services-results__stat-label {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .services-results {
+    padding: 120px 40px;
+  }
+
+  .services-results__headline {
+    font-size: 44px;
+  }
+
+  .services-results__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-results__stats {
+    padding: 48px 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-results {
+    padding: 100px 24px;
+  }
+
+  .services-results__headline {
+    font-size: 36px;
+  }
+
+  .services-results__description {
+    font-size: 16px;
+  }
+
+  .services-results__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .services-results__card {
+    padding: 32px 24px;
+  }
+
+  .services-results__card-metric {
+    font-size: 40px;
+  }
+
+  .services-results__stats {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 24px;
+  }
+
+  .services-results__stat-number {
+    font-size: 44px;
+  }
+}
