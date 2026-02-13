@@ -32,22 +32,34 @@ const Navbar = () => {
   const handleSubmenuClick = (path) => {
     const hash = path.split("#")[1];
 
-    navigate("/services");
-
-    setTimeout(() => {
+    // If already on services page, just scroll
+    if (location.pathname === "/services") {
       const element = document.getElementById(hash);
       if (element) {
-        const navbarHeight = 80; // Adjust based on your navbar height
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition =
-          elementPosition + window.pageYOffset - navbarHeight;
-
+        const elementTop = element.offsetTop;
+        const navbarHeight = 90;
         window.scrollTo({
-          top: offsetPosition,
+          top: elementTop - navbarHeight,
           behavior: "smooth",
         });
       }
-    }, 100);
+    } else {
+      // Navigate to services first
+      navigate("/services");
+
+      // Wait for page to load, then scroll
+      setTimeout(() => {
+        const element = document.getElementById(hash);
+        if (element) {
+          const elementTop = element.offsetTop;
+          const navbarHeight = 90;
+          window.scrollTo({
+            top: elementTop - navbarHeight,
+            behavior: "smooth",
+          });
+        }
+      }, 400);
+    }
 
     setDropdownOpen(false);
     setMenuOpen(false);

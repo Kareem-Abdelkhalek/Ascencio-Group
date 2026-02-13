@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "../../../../components/ui/Button/Button";
@@ -15,6 +15,7 @@ const Services = () => {
   const descriptionRef = useRef(null);
   const calloutRef = useRef(null);
   const gridRef = useRef(null);
+  const navigate = useNavigate();
 
   // Section Fade In
   useEffect(() => {
@@ -87,6 +88,26 @@ const Services = () => {
     return () => ctx.revert();
   }, []);
 
+  // Handle service card click
+  const handleServiceClick = (e, link) => {
+    e.preventDefault();
+    const hash = link.split("#")[1];
+
+    navigate("/services");
+
+    setTimeout(() => {
+      const element = document.getElementById(hash);
+      if (element) {
+        const elementTop = element.offsetTop;
+        const navbarHeight = 90;
+        window.scrollTo({
+          top: elementTop - navbarHeight,
+          behavior: "smooth",
+        });
+      }
+    }, 400);
+  };
+
   return (
     <section className="services" id="services" ref={sectionRef}>
       <div className="services__container">
@@ -114,14 +135,19 @@ const Services = () => {
         <div className="services__right">
           <div className="services__grid" ref={gridRef}>
             {servicesData.services.map((service, index) => (
-              <Link to={service.link} key={index} className="service-card">
+              <a
+                href={service.link}
+                key={index}
+                className="service-card"
+                onClick={(e) => handleServiceClick(e, service.link)}
+              >
                 <div className="service-card__icon">{service.icon}</div>
                 <h3 className="service-card__title">{service.title}</h3>
                 <p className="service-card__description">
                   {service.description}
                 </p>
                 <span className="service-card__arrow">Learn More →</span>
-              </Link>
+              </a>
             ))}
           </div>
         </div>

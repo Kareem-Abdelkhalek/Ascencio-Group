@@ -64,6 +64,7 @@ const ServicesDetailed = () => {
         {servicesDetailedData.map((service, index) => (
           <div
             key={service.id}
+            id={service.id}
             className={`service-detailed-card ${
               index % 2 === 0
                 ? "service-detailed-card--normal"
