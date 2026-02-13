@@ -4,20 +4,44 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "../../../../components/ui/Button/Button";
 import LogoTicker from "../../../../components/ui/LogoTicker/LogoTicker";
 import { heroData } from "../../../../data/hero";
-import { useScrollAnimation } from "../../../../hooks/useScrollAnimation";
 import "./Hero.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
-  const sectionRef = useScrollAnimation();
-
-  // Refs for stagger animation
+  const sectionRef = useRef(null);
   const badgeRef = useRef(null);
   const headlineRef = useRef(null);
   const subheadlineRef = useRef(null);
   const buttonsRef = useRef(null);
   const backgroundRef = useRef(null);
+
+  // Section Fade In
+  useEffect(() => {
+    if (!sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.set(sectionRef.current, {
+        opacity: 0,
+        y: 80,
+      });
+
+      gsap.to(sectionRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 1.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 70%",
+          toggleActions: "play none none none",
+          once: true,
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   // Stagger Children Animation
   useEffect(() => {
@@ -62,7 +86,7 @@ const Hero = () => {
     return () => ctx.revert();
   }, []);
 
-  // Background Fade Out on Scroll - FASTER
+  // Background Fade Out on Scroll
   useEffect(() => {
     if (!backgroundRef.current) return;
 
@@ -72,8 +96,8 @@ const Hero = () => {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: "50% top", // Changed from "bottom top" - fades out at 50% instead of 100%
-          scrub: 0.5, // Changed from 1 - more responsive scrubbing
+          end: "50% top",
+          scrub: 0.5,
         },
       });
     });

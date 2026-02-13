@@ -1,4 +1,3 @@
-// src/hooks/useScrollAnimation.js
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,11 +19,11 @@ export const useScrollAnimation = () => {
       gsap.to(ref.current, {
         opacity: 1,
         y: 0,
-        duration: 1.2,
+        duration: 1.8,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ref.current,
-          start: "top 85%",
+          start: "top 70%",
           toggleActions: "play none none none",
           once: true,
         },
