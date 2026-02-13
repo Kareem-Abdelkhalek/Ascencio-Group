@@ -1,0 +1,116 @@
+.services-hero {
+  background: #0a0a0a;
+  padding: 200px 80px 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 600px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(96, 165, 250, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.services-hero__container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.services-hero__badge {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.services-hero__headline {
+  font-size: 68px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 0 0 32px 0;
+}
+
+.services-hero__highlight {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.services-hero__description {
+  font-size: 19px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 48px 0;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.services-hero__cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .services-hero {
+    padding: 160px 40px 100px;
+  }
+
+  .services-hero__headline {
+    font-size: 52px;
+  }
+
+  .services-hero__description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-hero {
+    padding: 140px 24px 80px;
+  }
+
+  .services-hero__headline {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+
+  .services-hero__description {
+    font-size: 16px;
+  }
+
+  .services-hero__cta {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .services-hero__cta a {
+    width: 100%;
+  }
+}
