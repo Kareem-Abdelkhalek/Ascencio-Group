@@ -1,0 +1,136 @@
+.contact-hero {
+  background: #0a0a0a;
+  padding: 180px 80px 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 500px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(96, 165, 250, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.contact-hero__container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-hero__badge {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: #60a5fa;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  font-weight: 600;
+  background: rgba(96, 165, 250, 0.1);
+}
+
+.contact-hero__headline {
+  font-size: 64px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 0 0 28px 0;
+}
+
+.contact-hero__highlight {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-hero__description {
+  font-size: 19px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 56px 0;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-hero__steps {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.contact-hero__step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-hero__step-icon {
+  color: #60a5fa;
+  display: flex;
+  align-items: center;
+}
+
+.contact-hero__step-text {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .contact-hero {
+    padding: 160px 40px 80px;
+  }
+
+  .contact-hero__headline {
+    font-size: 52px;
+  }
+
+  .contact-hero__description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-hero {
+    padding: 140px 24px 60px;
+  }
+
+  .contact-hero__headline {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+
+  .contact-hero__description {
+    font-size: 16px;
+  }
+
+  .contact-hero__steps {
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .contact-hero__step {
+    width: 100%;
+    justify-content: center;
+  }
+}

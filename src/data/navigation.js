@@ -32,10 +32,10 @@ export const navigationData = {
       ],
     },
     { text: "How It Works", path: "/#how-it-works" },
-    { text: "Contact", path: "/#contact" },
+    { text: "Contact", path: "/contact" }, // ADDED THIS
   ],
   ctaButton: {
     text: "Get Started",
-    path: "/#contact",
+    path: "/contact", // UPDATED THIS to go to contact page
   },
 };

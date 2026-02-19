@@ -1,0 +1,274 @@
+import React, { useState } from "react";
+import { format } from "date-fns";
+import { ArrowLeft, Check } from "lucide-react";
+import { bookingConfig } from "../../../../../data/booking/bookingConfig";
+import "./ContactForm.css";
+
+const ContactForm = ({ bookingData, onSubmit, onBack }) => {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    clinicName: "",
+    website: "",
+    services: [],
+    message: "",
+  });
+
+  const [errors, setErrors] = useState({});
+
+  const serviceOptions = [
+    "Lead Generation",
+    "Social Media & Calendar Management",
+    "Automations",
+    "Website Design & Optimization",
+  ];
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors({ ...errors, [name]: "" });
+    }
+  };
+
+  const handleServiceToggle = (service) => {
+    const currentServices = formData.services;
+    if (currentServices.includes(service)) {
+      setFormData({
+        ...formData,
+        services: currentServices.filter((s) => s !== service),
+      });
+    } else {
+      setFormData({
+        ...formData,
+        services: [...currentServices, service],
+      });
+    }
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.firstName.trim()) {
+      newErrors.firstName = "First name is required";
+    }
+
+    if (!formData.lastName.trim()) {
+      newErrors.lastName = "Last name is required";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = "Email is invalid";
+    }
+
+    if (!formData.clinicName.trim()) {
+      newErrors.clinicName = "Clinic name is required";
+    }
+
+    if (formData.services.length === 0) {
+      newErrors.services = "Please select at least one service";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (validateForm()) {
+      onSubmit(formData);
+    }
+  };
+
+  return (
+    <div className="contact-form">
+      <button className="contact-form__back" onClick={onBack}>
+        <ArrowLeft size={20} />
+        Back to Time Selection
+      </button>
+
+      <div className="contact-form__header">
+        <h2 className="contact-form__title">Your Details</h2>
+        <p className="contact-form__subtitle">
+          {format(bookingData.date, "EEEE, MMMM do")} at{" "}
+          {format(bookingData.time, "h:mm a")} ({bookingData.duration} minutes)
+        </p>
+      </div>
+
+      <form className="contact-form__form" onSubmit={handleSubmit}>
+        {/* Name Fields */}
+        <div className="contact-form__row">
+          <div className="contact-form__field">
+            <label className="contact-form__label">
+              First Name <span className="contact-form__required">*</span>
+            </label>
+            <input
+              type="text"
+              name="firstName"
+              value={formData.firstName}
+              onChange={handleChange}
+              className={`contact-form__input ${
+                errors.firstName ? "contact-form__input--error" : ""
+              }`}
+              placeholder="John"
+            />
+            {errors.firstName && (
+              <span className="contact-form__error">{errors.firstName}</span>
+            )}
+          </div>
+
+          <div className="contact-form__field">
+            <label className="contact-form__label">
+              Last Name <span className="contact-form__required">*</span>
+            </label>
+            <input
+              type="text"
+              name="lastName"
+              value={formData.lastName}
+              onChange={handleChange}
+              className={`contact-form__input ${
+                errors.lastName ? "contact-form__input--error" : ""
+              }`}
+              placeholder="Doe"
+            />
+            {errors.lastName && (
+              <span className="contact-form__error">{errors.lastName}</span>
+            )}
+          </div>
+        </div>
+
+        {/* Email & Phone */}
+        <div className="contact-form__row">
+          <div className="contact-form__field">
+            <label className="contact-form__label">
+              Email <span className="contact-form__required">*</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className={`contact-form__input ${
+                errors.email ? "contact-form__input--error" : ""
+              }`}
+              placeholder="john@clinic.com"
+            />
+            {errors.email && (
+              <span className="contact-form__error">{errors.email}</span>
+            )}
+          </div>
+
+          <div className="contact-form__field">
+            <label className="contact-form__label">Phone Number</label>
+            <input
+              type="tel"
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              className="contact-form__input"
+              placeholder="+44 123 456 7890"
+            />
+          </div>
+        </div>
+
+        {/* Clinic Name & Website */}
+        <div className="contact-form__row">
+          <div className="contact-form__field">
+            <label className="contact-form__label">
+              Clinic Name <span className="contact-form__required">*</span>
+            </label>
+            <input
+              type="text"
+              name="clinicName"
+              value={formData.clinicName}
+              onChange={handleChange}
+              className={`contact-form__input ${
+                errors.clinicName ? "contact-form__input--error" : ""
+              }`}
+              placeholder="Your Aesthetic Clinic"
+            />
+            {errors.clinicName && (
+              <span className="contact-form__error">{errors.clinicName}</span>
+            )}
+          </div>
+
+          <div className="contact-form__field">
+            <label className="contact-form__label">Website (Optional)</label>
+            <input
+              type="url"
+              name="website"
+              value={formData.website}
+              onChange={handleChange}
+              className="contact-form__input"
+              placeholder="https://yourclinic.com"
+            />
+          </div>
+        </div>
+
+        {/* Services Selection */}
+        <div className="contact-form__field contact-form__field--full">
+          <label className="contact-form__label">
+            Services Interested In{" "}
+            <span className="contact-form__required">*</span>
+          </label>
+          <div className="contact-form__services">
+            {serviceOptions.map((service) => (
+              <button
+                key={service}
+                type="button"
+                className={`contact-form__service-btn ${
+                  formData.services.includes(service)
+                    ? "contact-form__service-btn--active"
+                    : ""
+                }`}
+                onClick={() => handleServiceToggle(service)}
+              >
+                {formData.services.includes(service) && (
+                  <Check size={16} className="contact-form__service-check" />
+                )}
+                {service}
+              </button>
+            ))}
+          </div>
+          {errors.services && (
+            <span className="contact-form__error">{errors.services}</span>
+          )}
+        </div>
+
+        {/* Message */}
+        <div className="contact-form__field contact-form__field--full">
+          <label className="contact-form__label">
+            Additional Information (Optional)
+          </label>
+          <textarea
+            name="message"
+            value={formData.message}
+            onChange={handleChange}
+            className="contact-form__textarea"
+            placeholder="Tell us about your clinic, current marketing challenges, or specific goals..."
+            rows="5"
+          />
+        </div>
+
+        {/* Submit Button */}
+        <button type="submit" className="contact-form__submit">
+          Confirm Booking
+        </button>
+
+        <p className="contact-form__disclaimer">
+          By submitting this form, you agree to receive email communication from
+          ASCENCIO Group. We respect your privacy and will never share your
+          information.
+        </p>
+      </form>
+    </div>
+  );
+};
+
+export default ContactForm;
