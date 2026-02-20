@@ -1,0 +1,125 @@
+.how-it-works-hero {
+  background: #0a0a0a;
+  padding: 200px 80px 120px;
+  position: relative;
+  overflow: hidden;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-it-works-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1400px;
+  height: 600px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(96, 165, 250, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.how-it-works-hero__container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.how-it-works-hero__badge {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: #60a5fa;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  font-weight: 600;
+  background: rgba(96, 165, 250, 0.1);
+}
+
+.how-it-works-hero__headline {
+  font-size: 68px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 0 0 28px 0;
+}
+
+.how-it-works-hero__description {
+  font-size: 19px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 56px 0;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.how-it-works-hero__scroll {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 auto;
+}
+
+.how-it-works-hero__scroll:hover {
+  background: rgba(96, 165, 250, 0.2);
+  border-color: #60a5fa;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(96, 165, 250, 0.3);
+}
+
+@media (max-width: 1024px) {
+  .how-it-works-hero {
+    padding: 180px 40px 100px;
+  }
+
+  .how-it-works-hero__headline {
+    font-size: 52px;
+  }
+
+  .how-it-works-hero__description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .how-it-works-hero {
+    padding: 160px 24px 80px;
+    min-height: 70vh;
+  }
+
+  .how-it-works-hero__headline {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+
+  .how-it-works-hero__description {
+    font-size: 16px;
+  }
+
+  .how-it-works-hero__scroll {
+    width: 56px;
+    height: 56px;
+  }
+}

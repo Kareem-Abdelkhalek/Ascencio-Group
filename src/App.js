@@ -4,6 +4,7 @@ import Navbar from "./components/layout/Navbar/Navbar";
 import Footer from "./components/layout/Footer/Footer";
 import Home from "./pages/Home/Home";
 import Services from "./pages/Services/Services";
+import HowItWorks from "./pages/HowItWorks/HowItWorks";
 import Contact from "./pages/Contact/Contact";
 import "./App.css";
 
@@ -15,6 +16,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
         <Footer />

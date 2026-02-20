@@ -31,11 +31,11 @@ export const navigationData = {
         },
       ],
     },
-    { text: "How It Works", path: "/#how-it-works" },
-    { text: "Contact", path: "/contact" }, // ADDED THIS
+    { text: "How It Works", path: "/how-it-works" }, // UPDATED
+    { text: "Contact", path: "/contact" },
   ],
   ctaButton: {
     text: "Get Started",
-    path: "/contact", // UPDATED THIS to go to contact page
+    path: "/contact",
   },
 };
