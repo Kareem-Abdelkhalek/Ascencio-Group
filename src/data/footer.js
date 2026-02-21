@@ -54,7 +54,7 @@ export const footerData = {
   social: [
     {
       name: "Instagram",
-      url: "https://instagram.com",
+      url: "https://www.instagram.com/ascencio.group/",
       icon: <Instagram size={20} strokeWidth={1.5} />,
     },
     {
