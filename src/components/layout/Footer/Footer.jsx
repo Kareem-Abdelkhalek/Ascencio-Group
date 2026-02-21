@@ -1,23 +1,31 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowUp } from "lucide-react";
 import { footerData } from "../../../data/footer";
 import "./Footer.css";
 
 const Footer = () => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className="footer">
       <div className="footer__container">
+        {/* Top Section */}
         <div className="footer__top">
           <div className="footer__brand">
             <div className="footer__logo">{footerData.logo}</div>
             <p className="footer__tagline">{footerData.tagline}</p>
             <div className="footer__social">
               {footerData.social.map((social, index) => (
-                <a
+                
                   key={index}
                   href={social.url}
                   className="footer__social-link"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={social.name}
                 >
                   {social.icon}
                 </a>
@@ -31,9 +39,35 @@ const Footer = () => {
               <ul className="footer__links">
                 {section.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
-                    <a href={link.path} className="footer__link">
-                      {link.text}
-                    </a>
+                    {link.path.startsWith("/") ? (
+                      <Link to={link.path} className="footer__link">
+                        {link.icon && (
+                          <span className="footer__link-icon">{link.icon}</span>
+                        )}
+                        {link.text}
+                      </Link>
+                    ) : (
+                      
+                        href={link.path}
+                        className="footer__link"
+                        target={
+                          link.path.startsWith("mailto:") ||
+                          link.path.startsWith("tel:")
+                            ? "_self"
+                            : "_blank"
+                        }
+                        rel={
+                          link.path.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                      >
+                        {link.icon && (
+                          <span className="footer__link-icon">{link.icon}</span>
+                        )}
+                        {link.text}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -41,17 +75,27 @@ const Footer = () => {
           ))}
         </div>
 
+        {/* Bottom Section */}
         <div className="footer__bottom">
           <p className="footer__copyright">{footerData.copyright}</p>
           <div className="footer__legal">
             {footerData.legal.map((item, index) => (
-              <a key={index} href={item.path} className="footer__legal-link">
+              <Link key={index} to={item.path} className="footer__legal-link">
                 {item.text}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
       </div>
+
+      {/* Scroll to Top Button */}
+      <button
+        className="footer__scroll-top"
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+      >
+        <ArrowUp size={20} strokeWidth={2} />
+      </button>
     </footer>
   );
 };
