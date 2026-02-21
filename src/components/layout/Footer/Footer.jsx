@@ -17,9 +17,10 @@ const Footer = () => {
           <div className="footer__brand">
             <div className="footer__logo">{footerData.logo}</div>
             <p className="footer__tagline">{footerData.tagline}</p>
+
             <div className="footer__social">
               {footerData.social.map((social, index) => (
-                
+                <a
                   key={index}
                   href={social.url}
                   className="footer__social-link"
@@ -47,7 +48,7 @@ const Footer = () => {
                         {link.text}
                       </Link>
                     ) : (
-                      
+                      <a
                         href={link.path}
                         className="footer__link"
                         target={
