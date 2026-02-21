@@ -6,7 +6,7 @@ export const bookingConfig = {
     wednesday: { start: 9, end: 22 },
     thursday: { start: 9, end: 22 },
     friday: { start: 9, end: 22 },
-    saturday: null, // Closed
+    saturday: { start: 9, end: 22 },
     sunday: null, // Closed
   },
 
