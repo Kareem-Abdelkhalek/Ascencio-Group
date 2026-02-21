@@ -59,7 +59,8 @@ app.get("/auth/status", (req, res) => {
 });
 
 app.post("/api/book", async (req, res) => {
-  const { name, email, phone, service, date, time, message } = req.body;
+  const { name, email, phone, service, date, time, message, duration } =
+    req.body;
 
   if (!name || !email || !service || !date || !time) {
     return res.status(400).json({ error: "Missing required fields" });
@@ -72,7 +73,10 @@ app.post("/api/book", async (req, res) => {
     const [hour, minute] = time.split(":").map(Number);
 
     const startDateTime = new Date(year, month - 1, day, hour, minute);
-    const endDateTime = new Date(startDateTime.getTime() + 60 * 60 * 1000);
+    const meetingDuration = duration || 60;
+    const endDateTime = new Date(
+      startDateTime.getTime() + meetingDuration * 60 * 1000,
+    );
 
     const event = {
       summary: `${service} - ${name}`,
@@ -102,7 +106,14 @@ app.post("/api/book", async (req, res) => {
     });
 
     console.log("Event created:", calendarResponse.data.htmlLink);
-    await sendConfirmationEmail({ name, email, service, date, time });
+    await sendConfirmationEmail({
+      name,
+      email,
+      service,
+      date,
+      time,
+      duration: meetingDuration,
+    });
 
     res.json({
       success: true,
@@ -135,9 +146,18 @@ app.get("/api/booked-slots", async (req, res) => {
       orderBy: "startTime",
     });
 
-    const bookedSlots = response.data.items.map((event) => {
+    const bookedSlots = response.data.items.flatMap((event) => {
       const start = new Date(event.start.dateTime);
-      return `${start.getHours().toString().padStart(2, "0")}:${start.getMinutes().toString().padStart(2, "0")}`;
+      const end = new Date(event.end.dateTime);
+      const blocked = [];
+      let current = start;
+      while (current < end) {
+        blocked.push(
+          `${current.getHours().toString().padStart(2, "0")}:${current.getMinutes().toString().padStart(2, "0")}`,
+        );
+        current = new Date(current.getTime() + 30 * 60 * 1000);
+      }
+      return blocked;
     });
 
     res.json({ bookedSlots });
@@ -147,7 +167,14 @@ app.get("/api/booked-slots", async (req, res) => {
   }
 });
 
-async function sendConfirmationEmail({ name, email, service, date, time }) {
+async function sendConfirmationEmail({
+  name,
+  email,
+  service,
+  date,
+  time,
+  duration,
+}) {
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
@@ -169,6 +196,7 @@ async function sendConfirmationEmail({ name, email, service, date, time }) {
           <p><strong>Service:</strong> ${service}</p>
           <p><strong>Date:</strong> ${date}</p>
           <p><strong>Time:</strong> ${time}</p>
+          <p><strong>Duration:</strong> ${duration} minutes</p>
         </div>
         <p>A calendar invite has been sent to your email.</p>
         <p>If you need to reschedule or cancel, please contact us.</p>

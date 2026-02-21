@@ -93,6 +93,7 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
             service: formData.services.join(", "),
             date: format(bookingData.date, "yyyy-MM-dd"),
             time: format(bookingData.time, "HH:mm"),
+            duration: bookingData.duration,
             message: formData.message,
           }),
         });
