@@ -78,14 +78,38 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (validateForm()) {
-      onSubmit(formData);
+      try {
+        const response = await fetch("http://localhost:5000/api/book", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: `${formData.firstName} ${formData.lastName}`,
+            email: formData.email,
+            phone: formData.phone,
+            service: formData.services.join(", "),
+            date: format(bookingData.date, "yyyy-MM-dd"),
+            time: format(bookingData.time, "HH:mm"),
+            message: formData.message,
+          }),
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          onSubmit(formData);
+        } else {
+          alert("Booking failed: " + result.error);
+        }
+      } catch (err) {
+        console.error("Booking error:", err);
+        alert("Something went wrong. Please try again.");
+      }
     }
   };
-
   return (
     <div className="contact-form">
       <button className="contact-form__back" onClick={onBack}>

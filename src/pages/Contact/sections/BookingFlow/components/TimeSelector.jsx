@@ -8,12 +8,32 @@ const TimeSelector = ({ selectedDate, onSelectTime, onBack }) => {
   const [selectedDuration, setSelectedDuration] = useState(60);
   const [selectedTime, setSelectedTime] = useState(null);
   const [availableSlots, setAvailableSlots] = useState([]);
+  const [bookedSlots, setBookedSlots] = useState([]);
+
+  useEffect(() => {
+    if (selectedDate) {
+      fetchBookedSlots();
+    }
+  }, [selectedDate]);
 
   useEffect(() => {
     if (selectedDate) {
       generateTimeSlots();
     }
-  }, [selectedDate, selectedDuration]);
+  }, [selectedDate, selectedDuration, bookedSlots]);
+
+  const fetchBookedSlots = async () => {
+    try {
+      const dateStr = format(selectedDate, "yyyy-MM-dd");
+      const response = await fetch(
+        `http://localhost:5000/api/booked-slots?date=${dateStr}`,
+      );
+      const data = await response.json();
+      setBookedSlots(data.bookedSlots || []);
+    } catch (err) {
+      console.error("Failed to fetch booked slots:", err);
+    }
+  };
 
   const generateTimeSlots = () => {
     const dayName = format(selectedDate, "EEEE").toLowerCase();
@@ -30,12 +50,10 @@ const TimeSelector = ({ selectedDate, onSelectTime, onBack }) => {
     const isToday =
       format(selectedDate, "yyyy-MM-dd") === format(now, "yyyy-MM-dd");
 
-    // Generate slots from start to end hour
     let currentTime = setMinutes(setHours(selectedDate, start), 0);
     const endTime = setMinutes(setHours(selectedDate, end), 0);
 
     while (isBefore(currentTime, endTime)) {
-      // Check if slot + duration + buffer fits before closing time
       const slotEnd = addMinutes(
         currentTime,
         selectedDuration + bookingConfig.bufferBetweenCalls,
@@ -45,12 +63,14 @@ const TimeSelector = ({ selectedDate, onSelectTime, onBack }) => {
         isBefore(slotEnd, endTime) ||
         format(slotEnd, "HH:mm") === format(endTime, "HH:mm")
       ) {
-        // If it's today, only show future times
         if (!isToday || isBefore(now, currentTime)) {
-          slots.push({
-            time: currentTime,
-            label: format(currentTime, "h:mm a"),
-          });
+          const timeStr = format(currentTime, "HH:mm");
+          if (!bookedSlots.includes(timeStr)) {
+            slots.push({
+              time: currentTime,
+              label: format(currentTime, "h:mm a"),
+            });
+          }
         }
       }
 
@@ -84,7 +104,6 @@ const TimeSelector = ({ selectedDate, onSelectTime, onBack }) => {
         </p>
       </div>
 
-      {/* Duration Selection */}
       <div className="time-selector__durations">
         <div className="time-selector__durations-label">Call Duration:</div>
         <div className="time-selector__duration-options">
@@ -105,7 +124,6 @@ const TimeSelector = ({ selectedDate, onSelectTime, onBack }) => {
         </div>
       </div>
 
-      {/* Time Slots */}
       {availableSlots.length > 0 ? (
         <div className="time-selector__slots">
           {availableSlots.map((slot, index) => (
