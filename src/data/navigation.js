@@ -1,5 +1,3 @@
-import { Users, Calendar, Workflow, Globe } from "lucide-react";
-
 export const navigationData = {
   logo: "ASCENCIO",
   links: [
@@ -12,26 +10,26 @@ export const navigationData = {
         {
           text: "Lead Generation",
           path: "/services#lead-generation",
-          icon: <Users size={20} strokeWidth={1.5} />,
+          iconName: "Users",
         },
         {
           text: "Social Media & Calendar",
           path: "/services#social-media",
-          icon: <Calendar size={20} strokeWidth={1.5} />,
+          iconName: "Calendar",
         },
         {
           text: "Automations",
           path: "/services#automations",
-          icon: <Workflow size={20} strokeWidth={1.5} />,
+          iconName: "Workflow",
         },
         {
           text: "Website Design",
           path: "/services#website",
-          icon: <Globe size={20} strokeWidth={1.5} />,
+          iconName: "Globe",
         },
       ],
     },
-    { text: "How It Works", path: "/how-it-works" }, // UPDATED
+    { text: "How It Works", path: "/how-it-works" },
     { text: "Contact", path: "/contact" },
   ],
   ctaButton: {

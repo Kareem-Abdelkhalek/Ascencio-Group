@@ -1,9 +1,25 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import {
+  ChevronDown,
+  Users,
+  Calendar,
+  Workflow,
+  Globe,
+  ArrowRight,
+  X,
+  Menu,
+} from "lucide-react";
 import { navigationData } from "../../../data/navigation";
 import Button from "../../ui/Button/Button";
 import "./Navbar.css";
+
+const iconMap = {
+  Users: <Users size={18} strokeWidth={1.5} />,
+  Calendar: <Calendar size={18} strokeWidth={1.5} />,
+  Workflow: <Workflow size={18} strokeWidth={1.5} />,
+  Globe: <Globe size={18} strokeWidth={1.5} />,
+};
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -14,142 +30,96 @@ const Navbar = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menu when route changes
   useEffect(() => {
     setMenuOpen(false);
     setDropdownOpen(false);
     setMobileServicesOpen(false);
   }, [location]);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const isActive = (path) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname.startsWith(path);
+  };
+
   const handleSubmenuClick = (path) => {
     const hash = path.split("#")[1];
-
-    // If already on services page, just scroll
     if (location.pathname === "/services") {
       const element = document.getElementById(hash);
       if (element) {
-        const elementTop = element.offsetTop;
-        const navbarHeight = 90;
-        window.scrollTo({
-          top: elementTop - navbarHeight,
-          behavior: "smooth",
-        });
+        window.scrollTo({ top: element.offsetTop - 90, behavior: "smooth" });
       }
     } else {
-      // Navigate to services first
       navigate("/services");
-
-      // Wait for page to load, then scroll
       setTimeout(() => {
         const element = document.getElementById(hash);
         if (element) {
-          const elementTop = element.offsetTop;
-          const navbarHeight = 90;
-          window.scrollTo({
-            top: elementTop - navbarHeight,
-            behavior: "smooth",
-          });
+          window.scrollTo({ top: element.offsetTop - 90, behavior: "smooth" });
         }
       }, 400);
     }
-
     setDropdownOpen(false);
     setMenuOpen(false);
     setMobileServicesOpen(false);
   };
 
-  const handleHashLink = (path) => {
-    if (path.startsWith("/#")) {
-      navigate("/");
-      setTimeout(() => {
-        const element = document.querySelector(path.substring(1));
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100);
-    }
-    setMenuOpen(false);
-  };
-
   return (
-    <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-      <div className="navbar__container">
-        <Link to="/" className="navbar__logo">
-          {navigationData.logo}
-        </Link>
+    <>
+      {/* Overlay */}
+      {menuOpen && (
+        <div className="navbar__overlay" onClick={() => setMenuOpen(false)} />
+      )}
 
-        <div className={`navbar__menu ${menuOpen ? "navbar__menu--open" : ""}`}>
-          {navigationData.links.map((link, index) => {
-            // Services with dropdown
-            if (link.hasDropdown) {
-              return (
-                <div
-                  key={index}
-                  className="navbar__dropdown-wrapper"
-                  onMouseEnter={() => setDropdownOpen(true)}
-                  onMouseLeave={() => setDropdownOpen(false)}
-                >
-                  {/* Desktop Dropdown Trigger */}
-                  <Link
-                    to={link.path}
-                    className="navbar__link navbar__link--dropdown"
-                  >
-                    {link.text}
-                    <ChevronDown size={16} className="navbar__chevron" />
-                  </Link>
+      <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
+        <div className="navbar__container">
+          <Link to="/" className="navbar__logo">
+            {navigationData.logo}
+          </Link>
 
-                  {/* Desktop Dropdown Menu */}
+          {/* Desktop Menu */}
+          <div className="navbar__menu">
+            {navigationData.links.map((link, index) => {
+              if (link.hasDropdown) {
+                return (
                   <div
-                    className={`navbar__dropdown ${dropdownOpen ? "navbar__dropdown--open" : ""}`}
+                    key={index}
+                    className="navbar__dropdown-wrapper"
+                    onMouseEnter={() => setDropdownOpen(true)}
+                    onMouseLeave={() => setDropdownOpen(false)}
                   >
-                    {link.submenu.map((item, subIndex) => (
-                      <button
-                        key={subIndex}
-                        className="navbar__dropdown-item"
-                        onClick={() => handleSubmenuClick(item.path)}
-                      >
-                        <span className="navbar__dropdown-icon">
-                          {item.icon}
-                        </span>
-                        <span className="navbar__dropdown-text">
-                          {item.text}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Mobile Accordion */}
-                  <div className="navbar__mobile-accordion">
-                    <button
-                      className="navbar__mobile-trigger"
-                      onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                    <Link
+                      to={link.path}
+                      className={`navbar__link navbar__link--dropdown ${isActive(link.path) ? "navbar__link--active" : ""}`}
                     >
                       {link.text}
                       <ChevronDown
-                        size={16}
-                        className={`navbar__mobile-chevron ${mobileServicesOpen ? "navbar__mobile-chevron--open" : ""}`}
+                        size={15}
+                        className={`navbar__chevron ${dropdownOpen ? "navbar__chevron--open" : ""}`}
                       />
-                    </button>
+                    </Link>
 
                     <div
-                      className={`navbar__mobile-submenu ${mobileServicesOpen ? "navbar__mobile-submenu--open" : ""}`}
+                      className={`navbar__dropdown ${dropdownOpen ? "navbar__dropdown--open" : ""}`}
                     >
                       {link.submenu.map((item, subIndex) => (
                         <button
                           key={subIndex}
-                          className="navbar__mobile-submenu-item"
+                          className="navbar__dropdown-item"
                           onClick={() => handleSubmenuClick(item.path)}
                         >
                           <span className="navbar__dropdown-icon">
-                            {item.icon}
+                            {iconMap[item.iconName]}
                           </span>
                           <span className="navbar__dropdown-text">
                             {item.text}
@@ -158,56 +128,123 @@ const Navbar = () => {
                       ))}
                     </div>
                   </div>
-                </div>
-              );
-            }
+                );
+              }
 
-            // Regular hash links
-            if (link.path.startsWith("/#")) {
               return (
-                <button
+                <Link
                   key={index}
-                  className="navbar__link"
-                  onClick={() => handleHashLink(link.path)}
+                  to={link.path}
+                  className={`navbar__link ${isActive(link.path) ? "navbar__link--active" : ""}`}
                 >
                   {link.text}
-                </button>
+                </Link>
               );
-            }
+            })}
+          </div>
 
-            // Regular route links
-            return (
-              <Link
-                key={index}
-                to={link.path}
-                className="navbar__link"
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.text}
-              </Link>
-            );
-          })}
+          <div className="navbar__cta">
+            <Button
+              text={navigationData.ctaButton.text}
+              variant="primary"
+              link={navigationData.ctaButton.path}
+            />
+          </div>
+
+          {/* Hamburger */}
+          <button
+            className="navbar__toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? (
+              <X size={24} strokeWidth={1.5} />
+            ) : (
+              <Menu size={24} strokeWidth={1.5} />
+            )}
+          </button>
         </div>
+      </nav>
 
-        <div className="navbar__cta">
-          <Button
-            text={navigationData.ctaButton.text}
-            variant="primary"
-            link={navigationData.ctaButton.path}
-          />
+      {/* Mobile Menu — Full Screen */}
+      <div className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}>
+        <div className="mobile-menu__inner">
+          {/* Top */}
+          <div className="mobile-menu__top">
+            <div className="mobile-menu__top" />
+          </div>
+
+          {/* Nav Links */}
+          <div className="mobile-menu__links">
+            {navigationData.links.map((link, index) => {
+              if (link.hasDropdown) {
+                return (
+                  <div key={index} className="mobile-menu__group">
+                    {/* View all services */}
+                    <Link
+                      to={link.path}
+                      className="mobile-menu__link"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span>{link.text}</span>
+                      <ArrowRight
+                        size={18}
+                        strokeWidth={1.5}
+                        className="mobile-menu__arrow"
+                      />
+                    </Link>
+
+                    {/* Submenu */}
+                    <div className="mobile-menu__sub">
+                      {link.submenu.map((item, subIndex) => (
+                        <button
+                          key={subIndex}
+                          className="mobile-menu__sub-item"
+                          onClick={() => handleSubmenuClick(item.path)}
+                        >
+                          <span className="mobile-menu__sub-icon">
+                            {iconMap[item.iconName]}
+                          </span>
+                          <span>{item.text}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={index}
+                  to={link.path}
+                  className={`mobile-menu__link ${isActive(link.path) ? "mobile-menu__link--active" : ""}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span>{link.text}</span>
+                  <ArrowRight
+                    size={18}
+                    strokeWidth={1.5}
+                    className="mobile-menu__arrow"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="mobile-menu__bottom">
+            <Button
+              text={navigationData.ctaButton.text}
+              variant="primary"
+              link={navigationData.ctaButton.path}
+            />
+            <p className="mobile-menu__tagline">
+              Strategic marketing for Aesthetic Clinics.
+            </p>
+          </div>
         </div>
-
-        <button
-          className="navbar__toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
       </div>
-    </nav>
+    </>
   );
 };
 
