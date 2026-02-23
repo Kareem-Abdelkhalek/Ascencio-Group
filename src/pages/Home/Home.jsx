@@ -7,7 +7,7 @@ import Testimonials from "./sections/Testimonials/Testimonials";
 import Process from "./sections/Process/Process";
 import Impact from "./sections/Impact/Impact";
 import FAQ from "./sections/FAQ/FAQ";
-import CTAForm from "./sections/CTAForm/CTAForm";
+import BookingFlow from "../Contact/sections/BookingFlow/BookingFlow";
 import "./Home.css";
 
 const Home = () => {
@@ -21,7 +21,7 @@ const Home = () => {
       <Process />
       <Impact />
       <FAQ />
-      <CTAForm />
+      <BookingFlow />
     </div>
   );
 };
