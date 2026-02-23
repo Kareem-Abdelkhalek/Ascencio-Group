@@ -16,7 +16,7 @@ export const whyData = {
     // },
   ],
   ctaButton: {
-    text: "About Us",
+    text: "See How It Works",
     link: "/how-it-works",
   },
   image:
