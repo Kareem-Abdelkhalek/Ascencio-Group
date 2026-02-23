@@ -29,6 +29,7 @@
   margin-bottom: 24px;
   text-transform: uppercase;
   font-weight: 600;
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .faq__headline {
@@ -47,27 +48,36 @@
   margin: 0 0 40px 0;
 }
 
+/* Questions */
 .faq__questions {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 8px;
 }
 
 .faq-item {
-  background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .faq-item:hover {
   border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.faq-item--open {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .faq-item__question {
   width: 100%;
-  padding: 28px 32px;
+  padding: 26px 32px;
   background: transparent;
   border: none;
   color: #ffffff;
@@ -79,44 +89,46 @@
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease;
 }
 
 .faq-item__question:hover {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .faq-item__icon {
-  font-size: 24px;
   color: rgba(255, 255, 255, 0.4);
-  transition: all 0.3s ease;
   flex-shrink: 0;
+  transition:
+    transform 0.35s ease,
+    color 0.3s ease;
+  display: flex;
+  align-items: center;
 }
 
 .faq-item--open .faq-item__icon {
-  color: rgba(255, 255, 255, 0.8);
+  transform: rotate(180deg);
+  color: rgba(255, 255, 255, 0.9);
 }
 
+/* GSAP controls height — no max-height hack */
 .faq-item__answer {
-  max-height: 0;
+  height: 0;
   overflow: hidden;
-  transition:
-    max-height 0.4s ease,
-    padding 0.4s ease;
-}
-
-.faq-item--open .faq-item__answer {
-  max-height: 500px;
-  padding: 0 32px 28px 32px;
+  opacity: 0;
 }
 
 .faq-item__answer p {
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.75;
   color: rgba(255, 255, 255, 0.5);
   margin: 0;
+  padding: 0 32px 26px 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 16px;
 }
 
+/* Responsive */
 @media (max-width: 1200px) {
   .faq {
     padding: 120px 40px;
@@ -147,7 +159,7 @@
     font-size: 15px;
   }
 
-  .faq-item--open .faq-item__answer {
-    padding: 0 24px 20px 24px;
+  .faq-item__answer p {
+    padding: 12px 24px 22px 24px;
   }
 }

@@ -5,7 +5,7 @@ export const faqData = {
     "Can't find what you're looking for? Reach out to one of our support staff and we will answer any questions you may have.",
   ctaButton: {
     text: "Get In Touch",
-    link: "#contact",
+    link: "/contact",
   },
   questions: [
     {
@@ -29,7 +29,6 @@ export const faqData = {
       answer:
         "Our system sends automated reminders at 24 and 4 hours before the appointment. If they don't show, the deposit is automatically forfeited to cover your overhead.",
     },
-
     {
       question: "Can you run multiple service campaigns at the same time?",
       answer:
