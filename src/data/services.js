@@ -1,5 +1,3 @@
-import { Users, Calendar, Workflow, Globe } from "lucide-react";
-
 export const servicesData = {
   badge: "SERVICES",
   headline: "Marketing That Keeps Your Calendar Full",
@@ -8,35 +6,35 @@ export const servicesData = {
   callout: "Want to stop guessing with your marketing?",
   ctaButton: {
     text: "Let's talk strategy",
-    link: "#contact",
+    link: "/contact",
   },
   services: [
     {
-      icon: <Users size={32} strokeWidth={1.5} />,
+      iconName: "Users",
       title: "Lead Generation",
       description: "We attract high-quality patients ready to purchase.",
-      link: "/services#lead-generation", // Updated
+      link: "/services#lead-generation",
     },
     {
-      icon: <Calendar size={32} strokeWidth={1.5} />,
+      iconName: "Calendar",
       title: "Social Media & Calendar Management",
       description:
         "From engaging your community to filling your schedule, we handle your entire online presence and appointment flow.",
-      link: "/services#social-media", // Updated
+      link: "/services#social-media",
     },
     {
-      icon: <Workflow size={32} strokeWidth={1.5} />,
+      iconName: "Workflow",
       title: "Automations",
       description:
         "From first click to booked consult, everything runs in sync.",
-      link: "/services#automations", // Updated
+      link: "/services#automations",
     },
     {
-      icon: <Globe size={32} strokeWidth={1.5} />,
+      iconName: "Globe",
       title: "Website Designing & Optimization",
       description:
         "Your clinic's digital storefront should be as stunning as your results. We design bespoke, mobile-optimized sites that build instant patient trust.",
-      link: "/services#website", // Updated
+      link: "/services#website",
     },
   ],
 };
