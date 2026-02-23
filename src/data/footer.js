@@ -1,12 +1,3 @@
-import {
-  Instagram,
-  Linkedin,
-  Facebook,
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react";
-
 export const footerData = {
   logo: "ASCENCIO",
   tagline:
@@ -36,17 +27,17 @@ export const footerData = {
         {
           text: "hello@ascencio.com",
           path: "mailto:hello@ascencio.com",
-          icon: <Mail size={16} />,
+          iconName: "Mail",
         },
         {
           text: "+44 123 456 7890",
           path: "tel:+441234567890",
-          icon: <Phone size={16} />,
+          iconName: "Phone",
         },
         {
           text: "London, UK",
           path: "#",
-          icon: <MapPin size={16} />,
+          iconName: "MapPin",
         },
       ],
     },
@@ -55,17 +46,17 @@ export const footerData = {
     {
       name: "Instagram",
       url: "https://www.instagram.com/ascencio.group/",
-      icon: <Instagram size={20} strokeWidth={1.5} />,
+      iconName: "Instagram",
     },
     {
       name: "LinkedIn",
       url: "https://linkedin.com",
-      icon: <Linkedin size={20} strokeWidth={1.5} />,
+      iconName: "Linkedin",
     },
     {
       name: "Facebook",
       url: "https://facebook.com",
-      icon: <Facebook size={20} strokeWidth={1.5} />,
+      iconName: "Facebook",
     },
   ],
   copyright: "© 2025 ASCENCIO Group. All rights reserved.",

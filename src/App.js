@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar/Navbar";
 import Footer from "./components/layout/Footer/Footer";
+import ScrollToTop from "./components/ui/ScrollToTop/ScrollToTop";
 import Home from "./pages/Home/Home";
 import Services from "./pages/Services/Services";
 import HowItWorks from "./pages/HowItWorks/HowItWorks";
@@ -20,6 +21,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
         </Routes>
         <Footer />
+        <ScrollToTop />
       </div>
     </Router>
   );
