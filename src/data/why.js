@@ -2,7 +2,7 @@ export const whyData = {
   badge: "WHY US",
   headline: "Why Choose ASCENCIO Group?",
   description:
-    "We specialize in one thing, helping Aesthetic Clinics grow. ASCINCIO Group specialise in marketing for Aesthetic clinics in the UK & Ireland, combining SEO, paid ads, automation, and our medically trained team to attract high-quality patients and keep them coming back.",
+    "We specialize in one thing, helping Aesthetic Clinics grow. ASCENCIO Group specialise in marketing for Aesthetic clinics in the UK & Ireland, combining SEO, paid ads, automation, and our medically trained team to attract high-quality patients and keep them coming back.",
   stats: [
     // {
     //   number: "5",
@@ -17,7 +17,8 @@ export const whyData = {
   ],
   ctaButton: {
     text: "About Us",
-    link: "#about",
+    link: "/how-it-works",
   },
-  image: "/assets/images/why/chart.png",
+  image:
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
 };
