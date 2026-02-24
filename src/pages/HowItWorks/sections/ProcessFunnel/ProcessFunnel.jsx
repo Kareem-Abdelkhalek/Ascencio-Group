@@ -1,11 +1,18 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Target, Users, Calendar, Shield, ArrowDown } from "lucide-react";
 import { processData } from "../../../../data/howItWorks/processData";
-import { ArrowDown } from "lucide-react";
 import "./ProcessFunnel.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const iconMap = {
+  Target: <Target size={32} strokeWidth={1.5} />,
+  Users: <Users size={32} strokeWidth={1.5} />,
+  Calendar: <Calendar size={32} strokeWidth={1.5} />,
+  Shield: <Shield size={32} strokeWidth={1.5} />,
+};
 
 const ProcessFunnel = () => {
   const sectionRef = useRef(null);
@@ -14,7 +21,6 @@ const ProcessFunnel = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Animate title
       gsap.fromTo(
         titleRef.current,
         { opacity: 0, y: 40 },
@@ -32,7 +38,6 @@ const ProcessFunnel = () => {
         },
       );
 
-      // Animate funnel steps
       const steps = funnelRef.current.querySelectorAll(".funnel-step");
       gsap.fromTo(
         steps,
@@ -53,7 +58,6 @@ const ProcessFunnel = () => {
         },
       );
 
-      // Animate arrows
       const arrows = funnelRef.current.querySelectorAll(".funnel-arrow");
       gsap.fromTo(
         arrows,
@@ -100,7 +104,9 @@ const ProcessFunnel = () => {
                 <div className="funnel-step__number">
                   {String(step.id).padStart(2, "0")}
                 </div>
-                <div className="funnel-step__icon">{step.icon}</div>
+                <div className="funnel-step__icon">
+                  {iconMap[step.iconName]}
+                </div>
                 <h3 className="funnel-step__title">{step.title}</h3>
                 <p className="funnel-step__description">{step.description}</p>
               </div>
@@ -113,7 +119,6 @@ const ProcessFunnel = () => {
             </React.Fragment>
           ))}
 
-          {/* Funnel end (revenue) */}
           <div className="funnel-end">
             <div className="funnel-end__icon">💰</div>
             <div className="funnel-end__text">Consistent Revenue</div>

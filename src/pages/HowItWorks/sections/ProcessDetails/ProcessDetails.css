@@ -1,6 +1,7 @@
 .process-details {
   background: #0a0a0a;
   padding: 120px 80px;
+  overflow: hidden;
 }
 
 .process-details__container {
@@ -16,15 +17,15 @@
   grid-template-columns: 1fr 1fr;
   gap: 80px;
   align-items: center;
-  position: relative;
 }
 
-.detail-card--reverse {
-  direction: rtl;
+/* Reverse layout — no direction rtl */
+.detail-card--reverse .detail-card__content {
+  order: 2;
 }
 
-.detail-card--reverse > * {
-  direction: ltr;
+.detail-card--reverse .detail-card__image {
+  order: 1;
 }
 
 .detail-card__content {
@@ -146,10 +147,6 @@
   transition: opacity 0.4s ease;
 }
 
-.detail-card:hover .detail-card__image::before {
-  opacity: 0.5;
-}
-
 .detail-card:hover .detail-card__image {
   transform: scale(1.02);
   box-shadow: 0 24px 80px rgba(96, 165, 250, 0.15);
@@ -195,8 +192,13 @@
     gap: 40px;
   }
 
-  .detail-card--reverse {
-    direction: ltr;
+  /* Reset order on mobile — content always first */
+  .detail-card--reverse .detail-card__content {
+    order: 1;
+  }
+
+  .detail-card--reverse .detail-card__image {
+    order: 2;
   }
 
   .detail-card__headline {

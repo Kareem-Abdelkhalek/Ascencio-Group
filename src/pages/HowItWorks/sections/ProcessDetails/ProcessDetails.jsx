@@ -11,46 +11,51 @@ const ProcessDetails = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    const cards = sectionRef.current.querySelectorAll(".detail-card");
+    const ctx = gsap.context(() => {
+      const cards = sectionRef.current.querySelectorAll(".detail-card");
 
-    cards.forEach((card) => {
-      const content = card.querySelector(".detail-card__content");
-      const imageWrapper = card.querySelector(".detail-card__image");
+      cards.forEach((card, index) => {
+        const content = card.querySelector(".detail-card__content");
+        const imageWrapper = card.querySelector(".detail-card__image");
+        const isReverse = index % 2 !== 0;
 
-      gsap.fromTo(
-        content,
-        { opacity: 0, x: -60 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 75%",
-            toggleActions: "play none none none",
-            once: true,
+        gsap.fromTo(
+          content,
+          { opacity: 0, x: isReverse ? 60 : -60 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 75%",
+              toggleActions: "play none none none",
+              once: true,
+            },
           },
-        },
-      );
+        );
 
-      gsap.fromTo(
-        imageWrapper,
-        { opacity: 0, x: 60 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 75%",
-            toggleActions: "play none none none",
-            once: true,
+        gsap.fromTo(
+          imageWrapper,
+          { opacity: 0, x: isReverse ? -60 : 60 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 75%",
+              toggleActions: "play none none none",
+              once: true,
+            },
           },
-        },
-      );
-    });
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -59,9 +64,7 @@ const ProcessDetails = () => {
         {processData.detailedSteps.map((step, index) => (
           <div
             key={step.step}
-            className={`detail-card ${
-              index % 2 === 0 ? "detail-card--normal" : "detail-card--reverse"
-            }`}
+            className={`detail-card ${index % 2 !== 0 ? "detail-card--reverse" : ""}`}
           >
             <div className="detail-card__content">
               <div className="detail-card__step-number">{step.step}</div>
@@ -88,7 +91,6 @@ const ProcessDetails = () => {
 
             <div className="detail-card__image">
               <img src={step.image} alt={step.title} />
-              <div className="detail-card__image-overlay"></div>
             </div>
           </div>
         ))}

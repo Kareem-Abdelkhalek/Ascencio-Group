@@ -1,5 +1,3 @@
-import { Target, Users, Calendar, Shield } from "lucide-react";
-
 export const processData = {
   hero: {
     badge: "HOW IT WORKS",
@@ -14,16 +12,15 @@ export const processData = {
     steps: [
       {
         id: 1,
-        icon: <Target size={32} strokeWidth={1.5} />,
+        iconName: "Target",
         title: "Targeted Ads",
-        subtitle: "Reach Your Ideal Patients",
         description:
           "We run precision-targeted campaigns on Meta & Google to attract patients actively searching for aesthetic treatments.",
         color: "#60a5fa",
       },
       {
         id: 2,
-        icon: <Users size={32} strokeWidth={1.5} />,
+        iconName: "Users",
         title: "Qualifying Leads",
         description:
           "Our medically trained team vets every inquiry, qualifying patients and filtering out tire-kickers.",
@@ -31,7 +28,7 @@ export const processData = {
       },
       {
         id: 3,
-        icon: <Calendar size={32} strokeWidth={1.5} />,
+        iconName: "Calendar",
         title: "Confirm Booking Date",
         description:
           "Qualified leads are seamlessly booked into your calendar with automated confirmations and reminders.",
@@ -39,7 +36,7 @@ export const processData = {
       },
       {
         id: 4,
-        icon: <Shield size={32} strokeWidth={1.5} />,
+        iconName: "Shield",
         title: "Secure Deposit",
         description:
           "We collect deposits upfront to ensure serious patients and protect your calendar from no-shows.",
@@ -137,7 +134,7 @@ export const processData = {
         description: "Qualified leads convert to treatments",
       },
       {
-        number: "20/7",
+        number: "24/7",
         label: "Support Available",
         description: "Our team is always on call",
       },
