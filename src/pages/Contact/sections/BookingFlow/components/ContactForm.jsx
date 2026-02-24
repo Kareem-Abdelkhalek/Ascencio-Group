@@ -1,9 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { format } from "date-fns";
 import { ArrowLeft, Check } from "lucide-react";
 import { bookingConfig } from "../../../../../data/booking/bookingConfig";
 import "./ContactForm.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ContactForm = ({ bookingData, onSubmit, onBack }) => {
   const [formData, setFormData] = useState({
@@ -21,6 +24,7 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
 
   const formRef = useRef(null);
   const headerRef = useRef(null);
+  const backBtnRef = useRef(null);
 
   const serviceOptions = [
     "Lead Generation",
@@ -32,24 +36,92 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
   // Initial fade-in animation
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const formFields = formRef.current.querySelectorAll(
-        ".contact-form__field, .contact-form__row",
-      );
+      // Animate back button
+      gsap.from(backBtnRef.current, {
+        opacity: 0,
+        x: -20,
+        duration: 0.4,
+        ease: "power3.out",
+      });
 
+      // Animate header
       gsap.from(headerRef.current, {
         opacity: 0,
         y: -20,
         duration: 0.5,
         ease: "power3.out",
+        delay: 0.1,
       });
 
-      gsap.from(formFields, {
+      // Animate form fields with ScrollTrigger
+      const formRows = formRef.current.querySelectorAll(".contact-form__row");
+      const formFields = formRef.current.querySelectorAll(
+        ".contact-form__field--full",
+      );
+      const submitBtn = formRef.current.querySelector(".contact-form__submit");
+      const disclaimer = formRef.current.querySelector(
+        ".contact-form__disclaimer",
+      );
+
+      // Animate rows
+      formRows.forEach((row, index) => {
+        gsap.from(row, {
+          opacity: 0,
+          y: 30,
+          duration: 0.6,
+          ease: "power3.out",
+          delay: 0.2 + index * 0.1,
+          scrollTrigger: {
+            trigger: row,
+            start: "top 85%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        });
+      });
+
+      // Animate full-width fields
+      formFields.forEach((field, index) => {
+        gsap.from(field, {
+          opacity: 0,
+          y: 30,
+          duration: 0.6,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: field,
+            start: "top 85%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        });
+      });
+
+      // Animate submit button
+      gsap.from(submitBtn, {
         opacity: 0,
-        y: 20,
+        y: 30,
+        scale: 0.9,
+        duration: 0.6,
+        ease: "back.out(1.7)",
+        scrollTrigger: {
+          trigger: submitBtn,
+          start: "top 90%",
+          toggleActions: "play none none none",
+          once: true,
+        },
+      });
+
+      // Animate disclaimer
+      gsap.from(disclaimer, {
+        opacity: 0,
         duration: 0.5,
-        stagger: 0.08,
-        ease: "power3.out",
-        delay: 0.2,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: disclaimer,
+          start: "top 90%",
+          toggleActions: "play none none none",
+          once: true,
+        },
       });
     }, formRef);
 
@@ -153,7 +225,7 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
 
   return (
     <div className="contact-form" ref={formRef}>
-      <button className="contact-form__back" onClick={onBack}>
+      <button className="contact-form__back" onClick={onBack} ref={backBtnRef}>
         <ArrowLeft size={20} />
         Back to Time Selection
       </button>
