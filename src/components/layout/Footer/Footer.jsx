@@ -40,9 +40,9 @@ const Footer = () => {
       if (location.pathname === basePath) {
         const element = document.getElementById(hash);
         if (element) {
-          window.scrollTo({ 
-            top: element.offsetTop - 90, 
-            behavior: "smooth" 
+          window.scrollTo({
+            top: element.offsetTop - 90,
+            behavior: "smooth",
           });
         }
       } else {
@@ -51,9 +51,9 @@ const Footer = () => {
         setTimeout(() => {
           const element = document.getElementById(hash);
           if (element) {
-            window.scrollTo({ 
-              top: element.offsetTop - 90, 
-              behavior: "smooth" 
+            window.scrollTo({
+              top: element.offsetTop - 90,
+              behavior: "smooth",
             });
           }
         }, 400);
@@ -72,7 +72,9 @@ const Footer = () => {
             <p className="footer__tagline">{footerData.tagline}</p>
             <div className="footer__social">
               {footerData.social.map((social, index) => (
-                <a key={index} href={social.url}
+                <a
+                  key={index}
+                  href={social.url}
                   className="footer__social-link"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -94,8 +96,8 @@ const Footer = () => {
                     {link.path.startsWith("/") ? (
                       // Check if it has a hash (service section link)
                       link.path.includes("#") ? (
-                        
-                        <a href={link.path}
+                        <a
+                          href={link.path}
                           className="footer__link"
                           onClick={(e) => handleLinkClick(e, link.path)}
                         >
@@ -119,8 +121,9 @@ const Footer = () => {
                       )
                     ) : (
                       // External link (mailto, tel, http)
-                      
-                      <a href={link.path}
+
+                      <a
+                        href={link.path}
                         className="footer__link"
                         target={
                           link.path.startsWith("http") ? "_blank" : "_self"
@@ -157,15 +160,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-
-      {/* Scroll to Top Button */}
-      <button
-        className="footer__scroll-top"
-        onClick={scrollToTop}
-        aria-label="Scroll to top"
-      >
-        <ArrowUp size={20} strokeWidth={2} />
-      </button>
     </footer>
   );
 };
