@@ -16,69 +16,61 @@ const Hero = ({ ready }) => {
   const backgroundRef = useRef(null);
 
   useEffect(() => {
-    // Don't animate until loader is done
     if (!ready) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.1 });
 
-      // Background image reveals first — smooth and cinematic
+      // Background reveals first
       tl.fromTo(
         backgroundRef.current,
-        {
-          opacity: 0,
-          scale: 1.08,
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 1.6,
-          ease: "power2.out",
-        },
+        { opacity: 0, scale: 1.08 },
+        { opacity: 1, scale: 1, duration: 1.6, ease: "power2.out" },
       )
-        // Badge comes in while image is still revealing
         .fromTo(
           badgeRef.current,
           { opacity: 0, y: 24 },
           { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
           "-=1.0",
         )
-        // Headline
         .fromTo(
           headlineRef.current,
           { opacity: 0, y: 32 },
           { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
           "-=0.5",
         )
-        // Subheadline
         .fromTo(
           subheadlineRef.current,
           { opacity: 0, y: 24 },
           { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
           "-=0.5",
         )
-        // Buttons
         .fromTo(
           buttonsRef.current,
           { opacity: 0, y: 16 },
           { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
           "-=0.4",
-        );
-
-      // Background fades as you scroll away
-      gsap.to(backgroundRef.current, {
-        opacity: 0,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "50% top",
-          scrub: 0.8,
-        },
-      });
+        )
+        // After intro completes, set up scroll fade
+        .add(() => {
+          gsap.fromTo(
+            backgroundRef.current,
+            { opacity: 1 },
+            {
+              opacity: 0.15,
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "top top",
+                end: "80% top",
+                scrub: 0.8,
+              },
+            },
+          );
+        });
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [ready]); // fires when ready flips to true
+  }, [ready]);
 
   return (
     <section className="hero" ref={sectionRef}>

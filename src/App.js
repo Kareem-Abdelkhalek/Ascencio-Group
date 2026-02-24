@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar/Navbar";
 import Footer from "./components/layout/Footer/Footer";
 import ScrollToTop from "./components/ui/ScrollToTop/ScrollToTop";
+import ScrollToTopOnNavigate from "./components/ui/ScrollToTopOnNavigate/ScrollToTopOnNavigate";
 import Loader from "./components/ui/Loader/Loader";
 import Home from "./pages/Home/Home";
 import Services from "./pages/Services/Services";
@@ -34,6 +35,7 @@ function App() {
       </div>
 
       <Router>
+        <ScrollToTopOnNavigate />
         <div
           className="App"
           style={{ visibility: loading ? "hidden" : "visible" }}

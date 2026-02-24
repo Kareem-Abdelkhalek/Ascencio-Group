@@ -53,6 +53,11 @@ const Navbar = () => {
     return location.pathname.startsWith(path);
   };
 
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    window.location.href = "/";
+  };
+
   const handleSubmenuClick = (path) => {
     const hash = path.split("#")[1];
     if (location.pathname === "/services") {
@@ -76,16 +81,19 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Overlay */}
       {menuOpen && (
         <div className="navbar__overlay" onClick={() => setMenuOpen(false)} />
       )}
 
       <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
         <div className="navbar__container">
-          <Link to="/" className="navbar__logo">
+          <a
+            href="/"
+            className={`navbar__logo ${menuOpen ? "navbar__logo--hidden" : ""}`}
+            onClick={handleLogoClick}
+          >
             {navigationData.logo}
-          </Link>
+          </a>
 
           {/* Desktop Menu */}
           <div className="navbar__menu">
@@ -151,7 +159,6 @@ const Navbar = () => {
             />
           </div>
 
-          {/* Hamburger */}
           <button
             className="navbar__toggle"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -166,20 +173,16 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Mobile Menu — Full Screen */}
+      {/* Mobile Menu */}
       <div className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}>
         <div className="mobile-menu__inner">
-          <div className="mobile-menu__top">
-            <div className="mobile-menu__top" />
-          </div>
+          <div className="mobile-menu__top" />
 
-          {/* Nav Links */}
           <div className="mobile-menu__links">
             {navigationData.links.map((link, index) => {
               if (link.hasDropdown) {
                 return (
                   <div key={index} className="mobile-menu__group">
-                    {/* View all services */}
                     <Link
                       to={link.path}
                       className="mobile-menu__link"
@@ -193,7 +196,6 @@ const Navbar = () => {
                       />
                     </Link>
 
-                    {/* Submenu */}
                     <div className="mobile-menu__sub">
                       {link.submenu.map((item, subIndex) => (
                         <button
@@ -230,7 +232,6 @@ const Navbar = () => {
             })}
           </div>
 
-          {/* Bottom CTA */}
           <div className="mobile-menu__bottom">
             <Button
               text={navigationData.ctaButton.text}
