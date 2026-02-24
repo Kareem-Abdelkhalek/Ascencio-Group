@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   Instagram,
   Linkedin,
@@ -7,6 +7,7 @@ import {
   Mail,
   Phone,
   MapPin,
+  ArrowUp,
 } from "lucide-react";
 import { footerData } from "../../../data/footer";
 import "./Footer.css";
@@ -21,6 +22,47 @@ const iconMap = {
 };
 
 const Footer = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleLinkClick = (e, path) => {
+    // Check if it's a hash link (service section link)
+    if (path.includes("#")) {
+      e.preventDefault();
+      const hash = path.split("#")[1];
+      const basePath = path.split("#")[0];
+
+      // If we're already on the target page
+      if (location.pathname === basePath) {
+        const element = document.getElementById(hash);
+        if (element) {
+          window.scrollTo({ 
+            top: element.offsetTop - 90, 
+            behavior: "smooth" 
+          });
+        }
+      } else {
+        // Navigate to the page first, then scroll
+        navigate(basePath);
+        setTimeout(() => {
+          const element = document.getElementById(hash);
+          if (element) {
+            window.scrollTo({ 
+              top: element.offsetTop - 90, 
+              behavior: "smooth" 
+            });
+          }
+        }, 400);
+      }
+    }
+    // For regular internal links, let React Router handle it
+    // For external links (mailto, tel, http), default behavior
+  };
+
   return (
     <footer className="footer">
       <div className="footer__container">
@@ -30,9 +72,7 @@ const Footer = () => {
             <p className="footer__tagline">{footerData.tagline}</p>
             <div className="footer__social">
               {footerData.social.map((social, index) => (
-                <a
-                  key={index}
-                  href={social.url}
+                <a key={index} href={social.url}
                   className="footer__social-link"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -50,18 +90,37 @@ const Footer = () => {
               <ul className="footer__links">
                 {section.links.map((link, linkIndex) => (
                   <li key={linkIndex}>
+                    {/* Check if it's an internal link (starts with /) */}
                     {link.path.startsWith("/") ? (
-                      <Link to={link.path} className="footer__link">
-                        {link.iconName && (
-                          <span className="footer__link-icon">
-                            {iconMap[link.iconName]}
-                          </span>
-                        )}
-                        {link.text}
-                      </Link>
+                      // Check if it has a hash (service section link)
+                      link.path.includes("#") ? (
+                        
+                        <a href={link.path}
+                          className="footer__link"
+                          onClick={(e) => handleLinkClick(e, link.path)}
+                        >
+                          {link.iconName && (
+                            <span className="footer__link-icon">
+                              {iconMap[link.iconName]}
+                            </span>
+                          )}
+                          {link.text}
+                        </a>
+                      ) : (
+                        // Regular internal link
+                        <Link to={link.path} className="footer__link">
+                          {link.iconName && (
+                            <span className="footer__link-icon">
+                              {iconMap[link.iconName]}
+                            </span>
+                          )}
+                          {link.text}
+                        </Link>
+                      )
                     ) : (
-                      <a
-                        href={link.path}
+                      // External link (mailto, tel, http)
+                      
+                      <a href={link.path}
                         className="footer__link"
                         target={
                           link.path.startsWith("http") ? "_blank" : "_self"
@@ -98,6 +157,15 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
+      {/* Scroll to Top Button */}
+      <button
+        className="footer__scroll-top"
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+      >
+        <ArrowUp size={20} strokeWidth={2} />
+      </button>
     </footer>
   );
 };
