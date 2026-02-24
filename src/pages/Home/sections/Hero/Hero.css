@@ -32,6 +32,15 @@
   );
   z-index: 2;
 }
+.hero__badge,
+.hero__headline,
+.hero__subheadline,
+.hero__buttons {
+  opacity: 0;
+}
+.hero__background {
+  opacity: 0;
+}
 
 /* New: Bottom fade overlay */
 .hero__background::after {

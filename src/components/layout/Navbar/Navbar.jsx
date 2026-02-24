@@ -169,7 +169,6 @@ const Navbar = () => {
       {/* Mobile Menu — Full Screen */}
       <div className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}>
         <div className="mobile-menu__inner">
-          {/* Top */}
           <div className="mobile-menu__top">
             <div className="mobile-menu__top" />
           </div>

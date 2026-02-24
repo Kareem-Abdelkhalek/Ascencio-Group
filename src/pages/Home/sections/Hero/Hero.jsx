@@ -2,13 +2,12 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "../../../../components/ui/Button/Button";
-import LogoTicker from "../../../../components/ui/LogoTicker/LogoTicker";
 import { heroData } from "../../../../data/hero";
 import "./Hero.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Hero = () => {
+const Hero = ({ ready }) => {
   const sectionRef = useRef(null);
   const badgeRef = useRef(null);
   const headlineRef = useRef(null);
@@ -16,94 +15,70 @@ const Hero = () => {
   const buttonsRef = useRef(null);
   const backgroundRef = useRef(null);
 
-  // Section Fade In
   useEffect(() => {
-    if (!sectionRef.current) return;
+    // Don't animate until loader is done
+    if (!ready) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(sectionRef.current, {
-        opacity: 0,
-        y: 80,
-      });
+      const tl = gsap.timeline({ delay: 0.1 });
 
-      gsap.to(sectionRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 1.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 70%",
-          toggleActions: "play none none none",
-          once: true,
+      // Background image reveals first — smooth and cinematic
+      tl.fromTo(
+        backgroundRef.current,
+        {
+          opacity: 0,
+          scale: 1.08,
         },
-      });
-    });
-
-    return () => ctx.revert();
-  }, []);
-
-  // Stagger Children Animation
-  useEffect(() => {
-    const childrenRefs = [
-      badgeRef.current,
-      headlineRef.current,
-      subheadlineRef.current,
-      buttonsRef.current,
-    ].filter(Boolean);
-
-    if (childrenRefs.length === 0) return;
-
-    const ctx = gsap.context(() => {
-      gsap.set(childrenRefs, {
-        opacity: 0,
-        y: 40,
-      });
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: badgeRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none",
-          once: true,
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 1.6,
+          ease: "power2.out",
         },
-      });
-
-      childrenRefs.forEach((ref, index) => {
-        tl.to(
-          ref,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: "power2.out",
-          },
-          index === 0 ? 0 : "-=0.4",
+      )
+        // Badge comes in while image is still revealing
+        .fromTo(
+          badgeRef.current,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+          "-=1.0",
+        )
+        // Headline
+        .fromTo(
+          headlineRef.current,
+          { opacity: 0, y: 32 },
+          { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+          "-=0.5",
+        )
+        // Subheadline
+        .fromTo(
+          subheadlineRef.current,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+          "-=0.5",
+        )
+        // Buttons
+        .fromTo(
+          buttonsRef.current,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          "-=0.4",
         );
-      });
-    });
 
-    return () => ctx.revert();
-  }, []);
-
-  // Background Fade Out on Scroll
-  useEffect(() => {
-    if (!backgroundRef.current) return;
-
-    const ctx = gsap.context(() => {
+      // Background fades as you scroll away
       gsap.to(backgroundRef.current, {
         opacity: 0,
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
           end: "50% top",
-          scrub: 0.5,
+          scrub: 0.8,
         },
       });
-    });
+    }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [ready]); // fires when ready flips to true
 
   return (
     <section className="hero" ref={sectionRef}>
