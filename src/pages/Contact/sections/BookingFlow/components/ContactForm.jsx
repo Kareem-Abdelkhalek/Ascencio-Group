@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { gsap } from "gsap";
 import { format } from "date-fns";
 import { ArrowLeft, Check } from "lucide-react";
 import { bookingConfig } from "../../../../../data/booking/bookingConfig";
@@ -18,6 +19,9 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
 
   const [errors, setErrors] = useState({});
 
+  const formRef = useRef(null);
+  const headerRef = useRef(null);
+
   const serviceOptions = [
     "Lead Generation",
     "Social Media & Calendar Management",
@@ -25,10 +29,36 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
     "Website Design & Optimization",
   ];
 
+  // Initial fade-in animation
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const formFields = formRef.current.querySelectorAll(
+        ".contact-form__field, .contact-form__row",
+      );
+
+      gsap.from(headerRef.current, {
+        opacity: 0,
+        y: -20,
+        duration: 0.5,
+        ease: "power3.out",
+      });
+
+      gsap.from(formFields, {
+        opacity: 0,
+        y: 20,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: "power3.out",
+        delay: 0.2,
+      });
+    }, formRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors({ ...errors, [name]: "" });
     }
@@ -90,6 +120,8 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
             name: `${formData.firstName} ${formData.lastName}`,
             email: formData.email,
             phone: formData.phone,
+            clinicName: formData.clinicName,
+            website: formData.website,
             service: formData.services.join(", "),
             date: format(bookingData.date, "yyyy-MM-dd"),
             time: format(bookingData.time, "HH:mm"),
@@ -101,7 +133,14 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
         const result = await response.json();
 
         if (result.success) {
-          onSubmit(formData);
+          // Fade out before transition
+          gsap.to(formRef.current, {
+            opacity: 0,
+            y: -20,
+            duration: 0.3,
+            ease: "power2.in",
+            onComplete: () => onSubmit(formData),
+          });
         } else {
           alert("Booking failed: " + result.error);
         }
@@ -111,14 +150,15 @@ const ContactForm = ({ bookingData, onSubmit, onBack }) => {
       }
     }
   };
+
   return (
-    <div className="contact-form">
+    <div className="contact-form" ref={formRef}>
       <button className="contact-form__back" onClick={onBack}>
         <ArrowLeft size={20} />
         Back to Time Selection
       </button>
 
-      <div className="contact-form__header">
+      <div className="contact-form__header" ref={headerRef}>
         <h2 className="contact-form__title">Your Details</h2>
         <p className="contact-form__subtitle">
           {format(bookingData.date, "EEEE, MMMM do")} at{" "}

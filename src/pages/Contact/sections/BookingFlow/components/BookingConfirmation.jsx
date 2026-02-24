@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
 import { format } from "date-fns";
 import {
   CheckCircle2,
@@ -12,9 +13,79 @@ import { Link } from "react-router-dom";
 import "./BookingConfirmation.css";
 
 const BookingConfirmation = ({ bookingData }) => {
+  const confirmationRef = useRef(null);
+  const successRef = useRef(null);
+  const detailsRef = useRef(null);
+  const nextStepsRef = useRef(null);
+  const actionsRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline();
+
+      // Success icon pop animation
+      tl.from(successRef.current.querySelector(".booking-confirmation__icon"), {
+        scale: 0,
+        rotation: -180,
+        duration: 0.6,
+        ease: "back.out(1.7)",
+      })
+        .from(
+          successRef.current.querySelector(".booking-confirmation__title"),
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.5,
+          },
+          "-=0.3",
+        )
+        .from(
+          successRef.current.querySelector(".booking-confirmation__subtitle"),
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.5,
+          },
+          "-=0.3",
+        )
+        .from(
+          detailsRef.current,
+          {
+            opacity: 0,
+            y: 30,
+            duration: 0.6,
+            ease: "power3.out",
+          },
+          "-=0.2",
+        )
+        .from(
+          nextStepsRef.current,
+          {
+            opacity: 0,
+            y: 30,
+            duration: 0.6,
+            ease: "power3.out",
+          },
+          "-=0.3",
+        )
+        .from(
+          actionsRef.current,
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.5,
+            ease: "power3.out",
+          },
+          "-=0.3",
+        );
+    }, confirmationRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="booking-confirmation">
-      <div className="booking-confirmation__success">
+    <div className="booking-confirmation" ref={confirmationRef}>
+      <div className="booking-confirmation__success" ref={successRef}>
         <div className="booking-confirmation__icon">
           <CheckCircle2 size={64} strokeWidth={1.5} />
         </div>
@@ -25,7 +96,7 @@ const BookingConfirmation = ({ bookingData }) => {
         </p>
       </div>
 
-      <div className="booking-confirmation__details">
+      <div className="booking-confirmation__details" ref={detailsRef}>
         <h3 className="booking-confirmation__details-title">
           Appointment Details
         </h3>
@@ -113,7 +184,7 @@ const BookingConfirmation = ({ bookingData }) => {
         )}
       </div>
 
-      <div className="booking-confirmation__next-steps">
+      <div className="booking-confirmation__next-steps" ref={nextStepsRef}>
         <h3 className="booking-confirmation__next-steps-title">
           What Happens Next?
         </h3>
@@ -125,7 +196,7 @@ const BookingConfirmation = ({ bookingData }) => {
         </ol>
       </div>
 
-      <div className="booking-confirmation__actions">
+      <div className="booking-confirmation__actions" ref={actionsRef}>
         <Link
           to="/"
           className="booking-confirmation__btn booking-confirmation__btn--primary"
