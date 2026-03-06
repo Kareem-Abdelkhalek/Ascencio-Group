@@ -7,7 +7,7 @@ export const servicesDetailedData = [
     title: "Lead Generation",
     tagline: "High-Quality Patients, Ready to Book",
     description:
-      "We don't just drive traffic—we attract patients who are ready to invest in their aesthetic goals. Through precision-targeted ads and conversions with our medically trained team, we fill your pipeline with qualified leads.",
+      "We don't just drive traffic we attract patients who are ready to invest in their aesthetic goals. Through precision-targeted ads and conversions with our medically trained team, we fill your pipeline with qualified leads.",
     features: [
       "Meta & Google Ads campaigns tailored to aesthetic services",
       "Advanced audience targeting (location, demographics, interests)",
@@ -17,7 +17,7 @@ export const servicesDetailedData = [
     ],
     results: "Our clients see 3-5x ROI within the first 90 days.",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80", // Marketing analytics dashboard
+      "https://images.unsplash.com/photo-1608222351212-18fe0ec7b13b?q=80&w=1548&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", // Marketing analytics dashboard
   },
   {
     id: "social-media",
@@ -25,7 +25,7 @@ export const servicesDetailedData = [
     title: "Social Media & Calendar Management",
     tagline: "Your Brand, Always On",
     description:
-      "Building a loyal community takes consistency. We manage your entire social presence—from content creation to engagement—while keeping your calendar booked with qualified appointments.",
+      "Building a loyal community takes consistency. We manage your entire social presence from content creation to engagement while keeping your calendar booked with qualified appointments.",
     features: [
       "Community management and DM responses",
       "Before/after showcases and patient testimonials",

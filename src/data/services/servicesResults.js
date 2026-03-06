@@ -4,7 +4,7 @@ export const servicesResultsData = {
   badge: "PROVEN RESULTS",
   headline: "Real Numbers. Real Growth.",
   description:
-    "Our clients don't just get marketing—they get measurable, predictable revenue growth. Here's what aesthetic clinics achieve when they partner with us.",
+    "Our clients don't just get marketing they get measurable, predictable revenue growth. Here's what aesthetic clinics achieve when they partner with us.",
   results: [
     {
       icon: <TrendingUp size={32} strokeWidth={1.5} />,
@@ -37,7 +37,7 @@ export const servicesResultsData = {
   ],
   stats: [
     {
-      number: "£250K+",
+      number: "£140K+",
       label: "Average Patient Revenue Per Clinic/Year",
     },
     {
@@ -45,8 +45,8 @@ export const servicesResultsData = {
       label: "Increase in Booking Rates vs Regular Agencies",
     },
     {
-      number: "300+",
-      label: "Aesthetic Clinics Scaled",
+      number: "25+",
+      label: "Avarge Monthly Booking",
     },
   ],
 };
