@@ -3,12 +3,12 @@ export const processData = {
     badge: "HOW IT WORKS",
     headline: "Simple Process, Powerful Results",
     description:
-      "We've perfected a 4-step system that consistently fills aesthetic clinics with high-quality patients. No guesswork, no wasted ad spend—just predictable growth.",
+      "We've perfected a 4-step system that consistently fills aesthetic clinics with high-quality patients. No guesswork, no wasted ad spend just predictable growth.",
   },
 
   funnel: {
     title: "Our Proven Marketing Funnel",
-    subtitle: "From first click to confirmed booking—automated and optimized",
+    subtitle: "From first click to confirmed booking automated and optimized",
     steps: [
       {
         id: 1,
@@ -23,7 +23,7 @@ export const processData = {
         iconName: "Users",
         title: "Qualifying Leads",
         description:
-          "Our medically trained team vets every inquiry, qualifying patients and filtering out tire-kickers.",
+          "Our medically trained team vets every inquiry, qualifying patients and filtering out time wasters.",
         color: "#a78bfa",
       },
       {
@@ -51,7 +51,7 @@ export const processData = {
       title: "Targeted Ads",
       headline: "We Put Your Clinic in Front of Ready-to-Buy Patients",
       description:
-        "We don't waste your budget on random clicks. Our campaigns target people actively searching for treatments like Botox, fillers, and laser services in your area.",
+        "We don't waste your budget on random clicks. Our campaigns target people actively searching for treatments like fillers and laser services in your area.",
       features: [
         "Hyper-targeted audiences (age, location, interests, behavior)",
         "A/B tested ad creatives designed to convert",
@@ -60,7 +60,7 @@ export const processData = {
       ],
       result: "Average Cost Per Lead: 40% lower than industry standard",
       image:
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+        "https://images.unsplash.com/photo-1714974529509-71f2c9361b76?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
       step: "02",
@@ -90,7 +90,7 @@ export const processData = {
         "Pre-appointment reminders (48hrs & 24hrs before)",
         "Easy rescheduling options",
       ],
-      result: "No-show rate reduced by 60% with our reminder system",
+      result: "No-show rate reduced by 85% with our reminder system",
       image:
         "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=800&q=80",
     },
@@ -101,14 +101,14 @@ export const processData = {
       description:
         "We collect non-refundable deposits at booking to lock in serious patients. This step alone eliminates last-minute cancellations and ensures you're only seeing committed clients.",
       features: [
-        "Automated deposit collection via Stripe/PayPal",
+        "Automated deposit collection via Stripe",
         "Customizable deposit amounts per treatment",
         "Deposits applied to final treatment cost",
         "Instant payment confirmations",
       ],
       result: "95% booking retention rate with deposit system",
       image:
-        "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80",
+        "https://images.unsplash.com/photo-1758526213756-9aecbea6bcfc?q=80&w=2064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
   ],
 
@@ -116,7 +116,7 @@ export const processData = {
     badge: "PERFORMANCE-BASED",
     headline: "We Only Win When You Win",
     description:
-      "Unlike traditional agencies that charge you regardless of results, our model is built on your success. We're invested in filling your calendar—not just running ads.",
+      "Unlike traditional agencies that charge you regardless of results, our model is built on your success. We're invested in filling your calendar not just running ads.",
     stats: [
       {
         number: "1400+",
@@ -141,7 +141,7 @@ export const processData = {
     ],
     features: [
       "You only pay for confirmed, qualified bookings",
-      "No long-term contracts—cancel anytime",
+      "No long-term contracts cancel anytime",
       "Full transparency with real-time dashboards",
       "Dedicated account manager assigned to your clinic",
     ],

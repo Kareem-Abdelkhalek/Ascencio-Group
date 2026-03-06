@@ -47,8 +47,8 @@ const HowItWorksCTA = () => {
           </h2>
           <p className="how-it-works-cta__description">
             Book a free strategy call and we'll walk you through exactly how
-            this process will work for your clinic. No pressure, no
-            commitments—just a clear roadmap to predictable growth.
+            this process will work for your clinic. No pressure, no commitments
+            just a clear roadmap to predictable growth.
           </p>
 
           <div className="how-it-works-cta__buttons">
