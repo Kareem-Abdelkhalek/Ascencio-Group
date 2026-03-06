@@ -26,7 +26,7 @@ export const servicesData = {
       iconName: "Workflow",
       title: "Automations",
       description:
-        "From first click to booked consult, everything runs in sync.",
+        "From the first click to booked consultation, everything runs in sync.",
       link: "/services#automations",
     },
     {
