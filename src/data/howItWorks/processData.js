@@ -126,7 +126,7 @@ export const processData = {
       {
         number: "4+",
         label: "Years Experience",
-        description: "Specializing in aesthetics",
+        description: "Specializing in managing aesthetic clinics",
       },
       {
         number: "85%",
