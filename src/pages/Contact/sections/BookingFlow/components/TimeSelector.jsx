@@ -87,9 +87,7 @@ const TimeSelector = ({ selectedDate, onSelectTime, onBack }) => {
   const fetchBookedSlots = async () => {
     try {
       const dateStr = format(selectedDate, "yyyy-MM-dd");
-      const response = await fetch(
-        `http://localhost:5000/api/booked-slots?date=${dateStr}`,
-      );
+      const response = await fetch(`/api/booked-slots?date=${dateStr}`);
       const data = await response.json();
       setBookedSlots(data.bookedSlots || []);
     } catch (err) {
