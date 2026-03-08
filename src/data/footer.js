@@ -25,8 +25,8 @@ export const footerData = {
       title: "Contact",
       links: [
         {
-          text: "hello@ascencio.com",
-          path: "mailto:hello@ascencio.com",
+          text: "info@ascencio.co.uk",
+          path: "mailto:info@ascencio.co.uk",
           iconName: "Mail",
         },
         {
