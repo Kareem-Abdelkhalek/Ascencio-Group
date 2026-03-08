@@ -17,14 +17,14 @@ export const servicesCTAData = {
   ],
   ctaButton: {
     text: "Claim Your Free Audit",
-    link: "#contact",
+    link: "/contact",
   },
   urgency: "Only 3 strategy calls available this month",
   testimonial: {
     quote:
       "We went from 12 bookings/month to 47 in just 90 days. The ROI was insane.",
-    author: "Manleen Sapra",
-    clinic: "Desire Facial Aesthetics",
+    author: "Sophie Shotter",
+    clinic: "Velvet Veil Aesthetics",
     image:
       "https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   },
