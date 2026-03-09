@@ -7,7 +7,7 @@ export const heroData = {
     {
       text: "Show Me How It Works",
       variant: "primary",
-      link: "#how-it-works",
+      link: "/how-it-works",
     },
     {
       text: "Services",
