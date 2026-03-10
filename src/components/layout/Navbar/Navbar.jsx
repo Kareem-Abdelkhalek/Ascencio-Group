@@ -23,14 +23,24 @@ const iconMap = {
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+
+      // Calculate scroll progress
+      const windowHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+      const scrolled = (window.scrollY / windowHeight) * 100;
+      setScrollProgress(scrolled);
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -38,7 +48,6 @@ const Navbar = () => {
   useEffect(() => {
     setMenuOpen(false);
     setDropdownOpen(false);
-    setMobileServicesOpen(false);
   }, [location]);
 
   useEffect(() => {
@@ -76,7 +85,6 @@ const Navbar = () => {
     }
     setDropdownOpen(false);
     setMenuOpen(false);
-    setMobileServicesOpen(false);
   };
 
   return (
@@ -86,6 +94,14 @@ const Navbar = () => {
       )}
 
       <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
+        {/* Scroll Progress Bar */}
+        <div className="navbar__progress-bar">
+          <div
+            className="navbar__progress-fill"
+            style={{ width: `${scrollProgress}%` }}
+          />
+        </div>
+
         <div className="navbar__container">
           <a
             href="/"
