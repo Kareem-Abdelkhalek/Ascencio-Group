@@ -59,7 +59,7 @@ export const footerData = {
       iconName: "Facebook",
     },
   ],
-  copyright: "© 2025 ASCENCIO Group. All rights reserved.",
+  copyright: "© 2026 ASCENCIO Group. All rights reserved.",
   legal: [
     { text: "Privacy Policy", path: "/privacy" },
     { text: "Terms of Service", path: "/terms" },
