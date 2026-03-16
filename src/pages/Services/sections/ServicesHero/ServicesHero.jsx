@@ -76,12 +76,12 @@ const ServicesHero = () => {
           <Button
             text="Book a Strategy Call"
             variant="primary"
-            link="#contact"
+            link="/contact"
           />
           <Button
             text="See How It Works"
             variant="secondary"
-            link="#detailed"
+            link="/how-it-works"
           />
         </div>
       </div>
