@@ -1,6 +1,6 @@
 export const heroData = {
   badge: "ASCENCIO GROUP",
-  headline: "Fill Your Calendar With High-Ticket Patients.",
+  headline: "Fill Your Calendar With High-Value Clients.",
   subheadline:
     "Strategic marketing agency for Aesthetic Clinics ready to scale beyond word-of-mouth.",
   buttons: [
