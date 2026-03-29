@@ -41,7 +41,7 @@ export const statsData = {
       iconName: "UserCheck",
       title: "Vetting & Qualifying",
       description:
-        "Our medically trained team speaks to all inquiries, qualifies patients and filters out time-wasters.",
+        "Our fully trained appointment setters speaks to all inquiries, qualifies patients and filters out time-wasters.",
     },
     {
       iconName: "CalendarCheck",
