@@ -30,8 +30,8 @@ export const footerData = {
           iconName: "Mail",
         },
         {
-          text: "+44 123 456 7890",
-          path: "tel:+441234567890",
+          text: "+1 (662) 493-4617",
+          path: "tel:+1 (662) 493-4617",
           iconName: "Phone",
         },
         {
