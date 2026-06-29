@@ -8,6 +8,43 @@
   margin: 0 auto;
 }
 
+/* Header (shown on Home page only) */
+.booking-flow__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.booking-flow__badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 28px;
+}
+
+.booking-flow__headline {
+  font-size: 48px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin: 0 0 24px 0;
+}
+
+.booking-flow__description {
+  font-size: 17px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 auto;
+  max-width: 520px;
+}
+
 /* Progress Steps */
 .booking-flow__steps {
   display: flex;

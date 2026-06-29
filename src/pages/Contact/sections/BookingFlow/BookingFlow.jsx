@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Calendar, Clock, User } from "lucide-react";
 import DateSelector from "./components/DateSelector";
 import TimeSelector from "./components/TimeSelector";
@@ -6,7 +9,13 @@ import ContactForm from "./components/ContactForm";
 import BookingConfirmation from "./components/BookingConfirmation";
 import "./BookingFlow.css";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const BookingFlow = () => {
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+  const sectionRef = useRef(null);
+  const headerRef = useRef(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [bookingData, setBookingData] = useState({
     date: null,
@@ -48,9 +57,46 @@ const BookingFlow = () => {
     setCurrentStep(currentStep - 1);
   };
 
+  useEffect(() => {
+    if (!isHomePage || !headerRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const headerElements = headerRef.current.querySelectorAll(".animate-in");
+      gsap.fromTo(
+        headerElements,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 70%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        },
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [isHomePage]);
+
   return (
-    <section className="booking-flow">
+    <section className="booking-flow" ref={sectionRef}>
       <div className="booking-flow__container">
+        {isHomePage && (
+          <div className="booking-flow__header" ref={headerRef}>
+            <div className="booking-flow__badge animate-in">GET STARTED</div>
+            <h2 className="booking-flow__headline animate-in">Book Your Free Strategy Call</h2>
+            <p className="booking-flow__description animate-in">
+              Tell us about your clinic and we'll be in touch within 24 hours.
+            </p>
+          </div>
+        )}
+
         {/* Progress Steps */}
         {currentStep < 4 && (
           <div className="booking-flow__steps">
