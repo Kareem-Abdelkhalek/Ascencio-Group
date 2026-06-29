@@ -8,6 +8,7 @@ import Process from "./sections/Process/Process";
 import Impact from "./sections/Impact/Impact";
 import FAQ from "./sections/FAQ/FAQ";
 import BookingFlow from "../Contact/sections/BookingFlow/BookingFlow";
+import LogoTicker from "../../components/ui/LogoTicker/LogoTicker";
 import "./Home.css";
 
 const Home = ({ ready }) => {
@@ -17,6 +18,7 @@ const Home = ({ ready }) => {
       <Stats />
       <Services />
       <Why />
+      <LogoTicker />
       <Testimonials />
       <Process />
       <Impact />

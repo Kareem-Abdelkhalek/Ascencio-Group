@@ -2,7 +2,23 @@
   "permissions": {
     "allow": [
       "Bash(python3 *)",
-      "PowerShell(Format-Hex *)"
+      "PowerShell(Format-Hex *)",
+      "Bash(curl -o public/assets/logos/meta.svg \"https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg\")",
+      "Bash(curl -o public/assets/logos/google.svg \"https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg\")",
+      "Bash(curl -o public/assets/logos/instagram.svg \"https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg\")",
+      "Bash(curl -o public/assets/logos/stripe.svg \"https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg\")",
+      "Bash(curl -o public/assets/logos/whatsapp.svg \"https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg\")",
+      "Bash(curl -o public/assets/logos/whatsapp.png \"https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/240px-WhatsApp.svg.png\")",
+      "Bash(git reset *)",
+      "WebSearch",
+      "Bash(npm info *)",
+      "Bash(curl -o public/assets/logos/zapier.svg \"https://upload.wikimedia.org/wikipedia/commons/f/fd/Zapier_logo.svg\")",
+      "Bash(node -e \"require\\('react-fast-marquee'\\); console.log\\('OK'\\)\")",
+      "Bash(npx react-scripts *)",
+      "Bash(curl -o public/assets/logos/calendly.svg \"https://upload.wikimedia.org/wikipedia/commons/1/18/Calendly_logo_%28vector%29.svg\")",
+      "Bash(del public\\\\assets\\\\logos\\\\zapier.svg)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ]
   }
 }
