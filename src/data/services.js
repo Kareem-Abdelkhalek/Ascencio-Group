@@ -31,7 +31,7 @@ export const servicesData = {
     },
     {
       iconName: "Globe",
-      title: "Website Designing & Optimization",
+      title: "Website Design & Optimization",
       description:
         "Your clinic's digital storefront should be as stunning as your results. We design bespoke, mobile-optimized sites that build instant patient trust.",
       link: "/services#website",

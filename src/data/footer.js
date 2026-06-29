@@ -30,8 +30,8 @@ export const footerData = {
           iconName: "Mail",
         },
         {
-          text: "+1 (662) 493-4617",
-          path: "tel:+1 (662) 493-4617",
+          text: "+1 (662) 493-4617", // TODO: replace with UK +44 number
+          path: "tel:+16624934617", // TODO: replace with UK +44 number
           iconName: "Phone",
         },
         {
@@ -50,12 +50,12 @@ export const footerData = {
     },
     {
       name: "LinkedIn",
-      url: "https://linkedin.com",
+      url: "#", // TODO: add LinkedIn company page URL
       iconName: "Linkedin",
     },
     {
       name: "Facebook",
-      url: "https://facebook.com",
+      url: "#", // TODO: add Facebook page URL
       iconName: "Facebook",
     },
   ],
@@ -63,5 +63,7 @@ export const footerData = {
   legal: [
     { text: "Privacy Policy", path: "/privacy" },
     { text: "Terms of Service", path: "/terms" },
+    // TODO: Add Companies House number: Registered in England & Wales No. XXXXXXXX
+    // TODO: Add ICO Registration No. XXXXXXXX
   ],
 };

@@ -2,9 +2,9 @@ export const statsData = {
   badge: "HOW IT WORKS",
   headline: "More Bookings. Less Burnout.",
   description:
-    "You shouldn't have to choose between growing your practice and keeping your sanity. Ascencio Group do the heavy lifting so you get more bookings, better retention, and predictable revenue every month.",
+    "You shouldn't have to choose between growing your practice and keeping your sanity. Ascencio Group does the heavy lifting so you get more bookings, better retention, and predictable revenue every month.",
   description2:
-    "Our strategy is Simple: We only win when you win. Our pure performance-based model means that if you don't get paid, we don't get paid. We are your partners in growth. We support ambitious clinics in ascending to their full potential.",
+    "Our strategy is simple: We only win when you win. Our pure performance-based model means that if you don't get paid, we don't get paid. We are your partners in growth. We support ambitious clinics in ascending to their full potential.",
   ctaButton: {
     text: "See Solutions",
     link: "/services",
@@ -41,7 +41,7 @@ export const statsData = {
       iconName: "UserCheck",
       title: "Vetting & Qualifying",
       description:
-        "Our fully trained appointment setters speaks to all inquiries, qualifies patients and filters out time-wasters.",
+        "Our fully trained appointment setters speak to all inquiries, qualifies patients and filters out time-wasters.",
     },
     {
       iconName: "CalendarCheck",

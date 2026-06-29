@@ -22,7 +22,7 @@ export const bookingConfig = {
   slotInterval: 30, // Show slots every 30 minutes
 
   // Contact info
-  contactEmail: "info@ascencio.co.uk", // Placeholder
-  contactPhone: "+44 123 456 7890", // Placeholder
+  contactEmail: "info@ascencio.co.uk",
+  contactPhone: "+1 (662) 493-4617",
   timezone: "Europe/London",
 };

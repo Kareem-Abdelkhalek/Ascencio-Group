@@ -11,7 +11,7 @@ export const impactData = {
       text: "Average +200% Increase in Booking Rates Compared to Regular Agencies",
     },
     {
-      text: "90% Client Retention Rate  Clinics Stay Because It Works",
+      text: "90% Client Retention Rate — Clinics Stay Because It Works",
     },
   ],
   image:

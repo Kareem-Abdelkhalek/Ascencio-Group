@@ -2,7 +2,7 @@ export const testimonialsData = {
   badge: "TESTIMONIALS",
   headline: "Hear from Our Satisfied Clients",
   description:
-    "Here is what some of our Clients have to say about their Experience of working with us.",
+    "Here is what some of our clients have to say about their experience of working with us.",
   ctaButton: {
     text: "Get Started",
     link: "#contact",
@@ -24,8 +24,8 @@ export const testimonialsData = {
     },
     {
       rating: 5,
-      text: "We wasted so much time with general agencies who just didn't 'get' our world. These guys actually speak the language. It’s a breath of fresh air to work with people who know the industry our injectable bookings have literally doubled since we switched.",
-      name: "Julian De Silv",
+      text: "We wasted so much time with general agencies who just didn’t ‘get’ our world. These guys actually speak the language. It’s a breath of fresh air to work with people who know the industry — our injectable bookings have literally doubled since we switched.",
+      name: "Julian De Silva",
       position: "Lumière Aesthetic",
       avatar: "/assets/images/testimonials/avatar3.png",
     },
