@@ -45,7 +45,7 @@ export const footerData = {
   social: [
     {
       name: "Instagram",
-      url: "https://www.instagram.com/ascencio.group/",
+      url: "https://www.instagram.com/ascenciogroup.uk/?utm_source=ig_web_button_share_sheet",
       iconName: "Instagram",
     },
     {
