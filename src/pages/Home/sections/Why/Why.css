@@ -60,10 +60,7 @@
 .why-stat__number {
   font-size: 52px;
   font-weight: 700;
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #60a5fa;
   letter-spacing: -1.5px;
   margin-bottom: 8px;
   line-height: 1;

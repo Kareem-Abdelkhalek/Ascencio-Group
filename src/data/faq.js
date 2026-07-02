@@ -2,7 +2,7 @@ export const faqData = {
   badge: "FAQ",
   headline: "Frequently Asked Questions",
   description:
-    "Can't find what you're looking for? Reach out to one of our support staff and we will answer any questions you may have.",
+    "Can't find what you're looking for? Reach out to one of our specialists and we will answer any questions you may have.",
   ctaButton: {
     text: "Get In Touch",
     link: "/contact",
@@ -33,6 +33,21 @@ export const faqData = {
       question: "Can you run multiple service campaigns at the same time?",
       answer:
         "Yes, we can run multiple campaigns simultaneously for different services like HIFU, fillers, laser treatments, and more. Each campaign is strategically targeted to reach the right audience for that specific service.",
+    },
+    {
+      question: "How does your performance-based pricing work?",
+      answer:
+        "Simple — if you don't get paid, we don't get paid. We operate on a pure performance model, meaning our fee is tied directly to the confirmed bookings and deposits we generate for your clinic. No results, no invoice. This removes all the risk from your side and keeps us fully accountable.",
+    },
+    {
+      question: "How long until we see results?",
+      answer:
+        "Most clinics see their first confirmed bookings within the first 2 weeks of campaigns going live. Full pipeline momentum typically builds over 30–60 days as we optimise targeting, refine messaging, and scale what's working.",
+    },
+    {
+      question: "Do you require a long-term contract?",
+      answer:
+        "No long-term contracts. We work on a rolling monthly basis because we believe results should speak for themselves. If you're not seeing value, you're free to walk away — though in our experience, clinics that follow the process don't want to.",
     },
   ],
 };

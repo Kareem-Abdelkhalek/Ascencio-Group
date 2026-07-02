@@ -50,7 +50,7 @@ export const footerData = {
     },
     {
       name: "LinkedIn",
-      url: "#", // TODO: add LinkedIn company page URL
+      url: "https://www.linkedin.com/company/ascencio-group/",
       iconName: "Linkedin",
     },
     {
